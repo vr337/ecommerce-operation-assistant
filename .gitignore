@@ -10,4 +10,5 @@ uploads/
 *.tar
 *.tar.gz
 .vscode/
+.idea/
 docker-data/
