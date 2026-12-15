@@ -120,10 +120,10 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
   return (
     <section className="grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(340px,0.55fr)]">
       <div className="grid gap-6">
-        <div className="rounded-md border border-slate-200 bg-white p-6">
+        <div className="ui-panel border border-slate-200 bg-white p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-emerald-700">
+              <div className="flex items-center gap-2 text-emerald-800">
                 <Bot className="h-5 w-5" aria-hidden="true" />
                 <span className="text-sm font-semibold">商品运营 Agent</span>
               </div>
@@ -136,14 +136,14 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
               type="button"
               onClick={startRun}
               disabled={!canEdit || submitting || hasActiveRun}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap ui-panel bg-blue-900 px-4 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-300"
             >
               {submitting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
               {hasActiveRun ? "运行进行中" : "启动运营 Agent"}
             </button>
           </div>
           {error ? (
-            <div className="mt-4 flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            <div className="mt-4 flex items-start gap-2 ui-panel border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
               <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
               {error}
             </div>
@@ -152,7 +152,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
 
         {latestRun ? (
           <>
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
@@ -167,7 +167,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
                   const state = specialistState(latestRun, step.key);
                   const Icon = step.icon;
                   return (
-                    <div key={step.key} className="rounded-md border border-slate-200 p-4">
+                    <div key={step.key} className="ui-panel border border-slate-200 p-4">
                       <div className="flex items-center justify-between">
                         <Icon className="h-5 w-5 text-slate-600" aria-hidden="true" />
                         <StepStateIcon state={state} />
@@ -187,7 +187,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
 
             <QualityPanel run={latestRun} />
             {latestRun.status === "awaiting_review" ? (
-              <div className="rounded-md border border-amber-200 bg-amber-50 p-6">
+              <div className="ui-panel border border-amber-200 bg-amber-50 p-6">
                 <div className="flex items-center gap-2 text-amber-800">
                   <UserCheck className="h-5 w-5" />
                   <h3 className="text-lg font-semibold">等待人工审核</h3>
@@ -204,7 +204,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
                   onChange={(event) => setDraftJson(event.target.value)}
                   rows={20}
                   spellCheck={false}
-                  className="mt-2 w-full rounded-md border border-amber-200 bg-white p-3 font-mono text-xs leading-5 text-slate-800 outline-none focus:border-amber-500"
+                  className="mt-2 w-full ui-panel border border-amber-200 bg-white p-3 font-mono text-xs leading-5 text-slate-800 outline-none focus:border-amber-500"
                 />
                 <label className="mt-4 block text-sm font-medium text-slate-700" htmlFor="agent-review-note">
                   审核备注
@@ -213,7 +213,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
                   id="agent-review-note"
                   value={reviewNote}
                   onChange={(event) => setReviewNote(event.target.value)}
-                  className="mt-2 w-full rounded-md border border-amber-200 bg-white px-3 py-2 text-sm outline-none focus:border-amber-500"
+                  className="mt-2 w-full ui-panel border border-amber-200 bg-white px-3 py-2 text-sm outline-none focus:border-amber-500"
                   placeholder="可选：记录修改原因或驳回原因"
                 />
                 <div className="mt-4 flex flex-wrap gap-3">
@@ -227,7 +227,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
                     type="button"
                     disabled={submitting || !canEdit}
                     onClick={() => submitReview("reject")}
-                    className="rounded-md border border-rose-300 bg-white px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                    className="ui-panel border border-rose-300 bg-white px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
                   >
                     驳回
                   </button>
@@ -236,7 +236,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
             ) : null}
           </>
         ) : (
-          <div className="rounded-md border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+          <div className="ui-panel border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
             <Bot className="mx-auto h-9 w-9 text-slate-300" />
             <p className="mt-4 font-medium text-slate-700">还没有 Agent 运行记录</p>
             <p className="mt-1 text-sm text-slate-500">启动后将显示专家协作、质量检查和人工审批过程。</p>
@@ -245,7 +245,7 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
       </div>
 
       <aside className="grid content-start gap-6">
-        <div className="rounded-md border border-slate-200 bg-white p-5">
+        <div className="ui-panel border border-slate-200 bg-white p-5">
           <div className="flex items-center gap-2">
             <Clock3 className="h-4 w-4 text-slate-500" />
             <h3 className="font-semibold">运行轨迹</h3>
@@ -272,11 +272,11 @@ export function AgentRunPanel({ productId, initialRuns, canEdit }: AgentRunPanel
           </div>
         </div>
 
-        <div className="rounded-md border border-slate-200 bg-white p-5">
+        <div className="ui-panel border border-slate-200 bg-white p-5">
           <h3 className="font-semibold">最近运行</h3>
           <div className="mt-4 grid gap-2">
             {runs.slice(0, 5).map((run) => (
-              <div key={run.id} className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2.5">
+              <div key={run.id} className="flex items-center justify-between ui-panel bg-slate-50 px-3 py-2.5">
                 <div>
                   <p className="text-sm font-medium">Run #{run.id}</p>
                   <p className="mt-0.5 text-xs text-slate-400">{formatTime(run.created_at)}</p>
@@ -297,20 +297,20 @@ function QualityPanel({ run }: { run: AgentRun }) {
   const report = run.quality_report;
   if (typeof report.score !== "number") return null;
   return (
-    <div className="rounded-md border border-slate-200 bg-white p-6">
+    <div className="ui-panel border border-slate-200 bg-white p-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-emerald-700" />
+          <ShieldCheck className="h-5 w-5 text-emerald-800" />
           <h3 className="text-lg font-semibold">质量审核</h3>
         </div>
-        <span className={`text-lg font-semibold ${report.passed ? "text-emerald-700" : "text-amber-700"}`}>
+        <span className={`text-lg font-semibold ${report.passed ? "text-emerald-800" : "text-amber-700"}`}>
           {report.score} 分
         </span>
       </div>
       <div className="mt-4 grid gap-2">
         {(report.issues ?? []).length ? (
           report.issues?.map((issue) => (
-            <div key={`${issue.code}-${issue.field}`} className="flex items-start gap-2 rounded-md bg-slate-50 px-3 py-2 text-sm">
+            <div key={`${issue.code}-${issue.field}`} className="flex items-start gap-2 ui-panel bg-slate-50 px-3 py-2 text-sm">
               {issue.severity === "error" ? (
                 <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
               ) : (
@@ -320,7 +320,7 @@ function QualityPanel({ run }: { run: AgentRun }) {
             </div>
           ))
         ) : (
-          <p className="flex items-center gap-2 text-sm text-emerald-700">
+          <p className="flex items-center gap-2 text-sm text-emerald-800">
             <CheckCircle2 className="h-4 w-4" /> 结构、差异性与合规规则检查通过
           </p>
         )}
@@ -343,13 +343,13 @@ function RunStatusBadge({ status, compact = false }: { status: AgentRunStatus; c
   };
   const color =
     status === "completed"
-      ? "bg-emerald-50 text-emerald-700"
+      ? "bg-emerald-50 text-emerald-800"
       : status === "failed" || status === "rejected"
         ? "bg-rose-50 text-rose-700"
         : status === "awaiting_review"
           ? "bg-amber-50 text-amber-700"
-          : "bg-sky-50 text-sky-700";
-  return <span className={`rounded-md px-2.5 py-1 ${compact ? "text-[11px]" : "text-xs"} font-semibold ${color}`}>{labels[status]}</span>;
+          : "bg-sky-50 text-blue-700";
+  return <span className={`ui-panel px-2.5 py-1 ${compact ? "text-[11px]" : "text-xs"} font-semibold ${color}`}>{labels[status]}</span>;
 }
 
 /** 渲染 StepStateIcon 组件，集中展示stepstateicon所需的数据、状态和操作入口。 */
@@ -389,7 +389,7 @@ async function readResponse(response: Response): Promise<AgentRun> {
 /** 渲染 ReviewButton 组件，集中展示复盘按钮所需的数据、状态和操作入口。 */
 function ReviewButton({ children, disabled, onClick }: { children: React.ReactNode; disabled: boolean; onClick: () => void }) {
   return (
-    <button type="button" disabled={disabled} onClick={onClick} className="rounded-md bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-50">
+    <button type="button" disabled={disabled} onClick={onClick} className="ui-panel bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-50">
       {children}
     </button>
   );

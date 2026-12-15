@@ -88,7 +88,7 @@ export function CsvImportPanel({
   }
 
   return (
-    <section className="rounded-md border border-slate-200 bg-white p-5">
+    <section className="ui-panel border border-slate-200 bg-white p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="text-lg font-semibold text-slate-950">{title}</h2>
@@ -99,7 +99,7 @@ export function CsvImportPanel({
             type="button"
             onClick={() => submitImport(false)}
             disabled={loading}
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+            className="inline-flex h-11 items-center gap-2 ui-panel border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
             预览
@@ -108,14 +108,14 @@ export function CsvImportPanel({
             type="button"
             onClick={() => submitImport(true)}
             disabled={loading || !result || result.valid_rows === 0}
-            className="inline-flex h-9 items-center gap-2 rounded-md bg-slate-950 px-3 text-sm font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="inline-flex h-11 items-center gap-2 ui-panel bg-blue-900 px-4 text-sm font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-400"
           >
             确认导入
           </button>
         </div>
       </div>
 
-      <label className="mt-5 block rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center">
+      <label className="mt-5 block ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center">
         <Upload className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
         <span className="mt-2 block text-sm font-medium text-slate-700">{fileLabel}</span>
         <input type="file" accept=".csv,text/csv" onChange={handleFileChange} className="sr-only" />
@@ -131,7 +131,7 @@ export function CsvImportPanel({
             <ImportMetric label="已创建" value={result.created_count} />
             <ImportMetric label="错误行" value={result.error_count} />
           </div>
-          <div className="mt-4 overflow-hidden rounded-md border border-slate-200">
+          <div className="mt-4 overflow-hidden ui-panel border border-slate-200">
             <div className="hidden grid-cols-[80px_90px_1fr_1fr_1.5fr] bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-500 lg:grid">
               <span>行号</span>
               <span>状态</span>
@@ -146,7 +146,7 @@ export function CsvImportPanel({
                   className="grid gap-2 px-4 py-3 text-sm lg:grid-cols-[80px_90px_1fr_1fr_1.5fr] lg:items-center"
                 >
                   <span className="text-slate-600">{row.row_number}</span>
-                  <span className={row.status === "error" ? "font-medium text-rose-700" : "font-medium text-emerald-700"}>
+                  <span className={row.status === "error" ? "font-medium text-rose-700" : "font-medium text-emerald-800"}>
                     {statusLabel(row.status)}
                   </span>
                   <span className="text-slate-900">{row.product_name ?? row.sku_name ?? "-"}</span>
@@ -204,7 +204,7 @@ export function PerformanceImportCenterPanel() {
 /** 渲染 ImportMetric 组件，集中展示导入指标所需的数据、状态和操作入口。 */
 function ImportMetric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
+    <div className="ui-panel border border-slate-200 bg-slate-50 p-3">
       <p className="text-xs text-slate-500">{label}</p>
       <p className="mt-1 text-lg font-semibold text-slate-950">{value}</p>
     </div>

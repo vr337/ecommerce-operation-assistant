@@ -1,7 +1,5 @@
 import { cookies } from "next/headers";
-import Link from "next/link";
 import {
-  ArrowLeft,
   Bot,
   Eye,
   ExternalLink,
@@ -30,7 +28,7 @@ type DraftValues = Record<string, string>;
 type ModelTarget = keyof ModelSettings;
 
 const fieldClass =
-  "mt-2 h-11 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-4 focus:ring-sky-100";
+  "mt-2 h-11 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
 
 /** 渲染设置中心；服务端读取当前配置和用户权限，并把所有写操作交给现有 route handler。 */
 export default async function SettingsPage({ searchParams }: SettingsPageProps) {
@@ -53,10 +51,9 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
 
   if (!settings) {
     return (
-      <main className="min-h-screen bg-slate-50 px-5 py-6 text-slate-950 lg:px-8">
+      <main className="min-h-screen text-slate-950">
         <div className="mx-auto max-w-5xl">
-          <BackLink />
-          <div className="mt-6 rounded-md border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
+          <div className="mt-6 ui-panel border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
             设置数据读取失败，请确认后端服务已经启动。
           </div>
         </div>
@@ -65,12 +62,11 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-6 text-slate-950 lg:px-8">
+    <main className="min-h-screen text-slate-950">
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
         <header className="flex flex-col gap-5 border-b border-slate-200 pb-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <BackLink />
-            <p className="mt-5 text-sm font-medium text-sky-700">Workspace / Settings Center</p>
+            <p className="font-mono text-xs font-medium tracking-widest text-blue-700">WORKSPACE / SETTINGS</p>
             <h1 className="mt-2 text-2xl font-semibold tracking-normal text-slate-950 sm:text-3xl">
               设置中心
             </h1>
@@ -124,9 +120,9 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
           </form>
 
           {canEdit ? (
-            <section className="sticky bottom-4 z-10 flex flex-col gap-3 rounded-md border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur lg:flex-row lg:items-center lg:justify-between">
+            <section className="sticky bottom-4 z-10 flex flex-col gap-3 ui-panel border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-sky-50 text-sky-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center ui-panel bg-sky-50 text-blue-700">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -140,7 +136,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
                 <button
                   type="submit"
                   form="model-settings-form"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
+                  className="inline-flex h-11 items-center justify-center gap-2 ui-panel bg-blue-900 px-5 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
                 >
                   <Save className="h-4 w-4" aria-hidden="true" />
                   保存配置
@@ -163,7 +159,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
             title="账号与权限"
             description="管理谁可以编辑模型、管理成员或确认投放动作。此区域独立于上方模型表单保存。"
             aside={
-              <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600">
+              <span className="inline-flex h-8 items-center gap-1.5 ui-panel border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600">
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 管理员功能
               </span>
@@ -221,7 +217,7 @@ function TextModelCard({
       icon={<Bot className="h-5 w-5" aria-hidden="true" />}
       title="文本模型"
       subtitle="用于诊断、创意方案、复盘和投放建议。"
-      tone="bg-slate-950"
+      tone="bg-blue-900"
       badge="OpenAI 兼容"
     >
       <fieldset disabled={disabled} className="space-y-4">
@@ -267,7 +263,7 @@ function ImageModelCard({
       icon={<ImageIcon className="h-5 w-5" aria-hidden="true" />}
       title="图片模型"
       subtitle="用于主图方案的一键出图。"
-      tone="bg-sky-700"
+      tone="bg-blue-700"
       badge="异步任务"
     >
       <fieldset disabled={disabled} className="space-y-4">
@@ -429,9 +425,9 @@ function ModelCard({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="flex flex-col rounded-md border border-slate-200 bg-white p-5 transition hover:border-slate-300">
+    <section id={id} className="flex flex-col ui-panel border border-slate-200 bg-white p-5 transition hover:border-slate-300">
       <div className="flex items-start gap-3">
-        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white ${tone}`}>
+        <div className={`flex h-10 w-10 shrink-0 items-center justify-center ui-panel text-white ${tone}`}>
           {icon}
         </div>
         <div className="min-w-0">
@@ -439,7 +435,7 @@ function ModelCard({
           <p className="mt-1 text-sm leading-5 text-slate-500">{subtitle}</p>
         </div>
       </div>
-      <span className="mt-4 w-fit rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600">
+      <span className="mt-4 w-fit ui-panel bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600">
         {badge}
       </span>
       <div className="mt-4 border-t border-slate-100 pt-4">{children}</div>
@@ -450,7 +446,7 @@ function ModelCard({
 /** 渲染 ReadOnlyNotice 组件，集中展示只读权限提示。 */
 function ReadOnlyNotice({ message }: { message: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+    <div className="flex items-start gap-3 ui-panel border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
       <Eye className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span>{message}</span>
     </div>
@@ -472,7 +468,7 @@ function SettingsSectionHeader({
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center ui-panel bg-slate-100 text-slate-600">
           {icon}
         </div>
         <div>
@@ -488,9 +484,9 @@ function SettingsSectionHeader({
 /** 渲染 UserManagementPanel 组件，集中展示用户管理面板所需的数据、状态和操作入口。 */
 function UserManagementPanel({ users }: { users: UserAccount[] }) {
   return (
-    <section id="user-management" className="rounded-md border border-slate-200 bg-white p-5">
+    <section id="user-management" className="ui-panel border border-slate-200 bg-white p-5">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-md bg-sky-700 text-white">
+        <div className="flex h-10 w-10 items-center justify-center ui-panel bg-blue-700 text-white">
           <Users className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
@@ -520,13 +516,13 @@ function UserManagementPanel({ users }: { users: UserAccount[] }) {
         </label>
         <button
           type="submit"
-          className="inline-flex h-11 items-center justify-center rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
+          className="inline-flex h-11 items-center justify-center ui-panel bg-blue-900 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
         >
           添加用户
         </button>
       </form>
 
-      <div className="mt-5 overflow-hidden rounded-md border border-slate-200">
+      <div className="mt-5 overflow-hidden ui-panel border border-slate-200">
         <div className="hidden grid-cols-[1fr_120px_120px_1.2fr] bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-500 sm:grid">
           <span>用户</span>
           <span>角色</span>
@@ -555,7 +551,7 @@ function UserManagementPanel({ users }: { users: UserAccount[] }) {
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {permissionBadges(user).map((badge) => (
-                    <span key={badge} className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">
+                    <span key={badge} className="ui-panel bg-slate-100 px-2 py-1 text-xs text-slate-600">
                       {badge}
                     </span>
                   ))}
@@ -569,23 +565,11 @@ function UserManagementPanel({ users }: { users: UserAccount[] }) {
   );
 }
 
-/** 渲染 BackLink 组件，集中展示返回链接所需的数据、状态和操作入口。 */
-function BackLink() {
-  return (
-    <Link
-      href="/"
-      className="inline-flex h-9 items-center gap-2 text-sm text-slate-600 transition hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
-    >
-      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-      返回商品池
-    </Link>
-  );
-}
-
 /** 渲染 StatusPill 组件，集中展示状态pill所需的数据、状态和操作入口。 */
+
 function StatusPill({ label, value, active }: { label: string; value: string; active: boolean }) {
   return (
-    <div className="flex items-start gap-3 rounded-md border border-slate-200 bg-white px-4 py-3">
+    <div className="flex items-start gap-3 ui-panel border border-slate-200 bg-white px-4 py-3">
       <span
         className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${active ? "bg-emerald-500" : "bg-slate-300"}`}
         aria-hidden="true"
@@ -684,7 +668,7 @@ function SecretInput({
         placeholder={masked ? `当前：${masked}，留空保持不变` : "粘贴 API Key"}
         className={fieldClass}
       />
-      <span className={`mt-1.5 block text-xs ${hasKey ? "text-emerald-700" : "text-amber-700"}`}>
+      <span className={`mt-1.5 block text-xs ${hasKey ? "text-emerald-800" : "text-amber-700"}`}>
         {hasKey ? "已检测到密钥；留空保存不会覆盖。" : "尚未配置密钥；留空保存不会写入新密钥。"}
       </span>
     </label>
@@ -721,7 +705,7 @@ function TestButton({
       <button
         type="submit"
         disabled={disabled}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        className="inline-flex h-11 w-full items-center justify-center gap-2 ui-panel border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         <FlaskConical className="h-4 w-4" aria-hidden="true" />
         {label}

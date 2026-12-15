@@ -55,8 +55,8 @@ const statusTones: Record<AgentTaskStatus, string> = {
 };
 
 const riskTones: Record<AgentRiskLevel, string> = {
-  R0: "bg-sky-50 text-sky-700",
-  R1: "bg-emerald-50 text-emerald-700",
+  R0: "bg-sky-50 text-blue-700",
+  R1: "bg-emerald-50 text-emerald-800",
   R2: "bg-amber-50 text-amber-700",
   R3: "bg-rose-50 text-rose-700",
 };
@@ -106,12 +106,12 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
   const activeCount = tasks.filter((task) => ["queued", "running"].includes(task.status)).length;
 
   return (
-    <main className="min-h-screen bg-[#f6f8fb] px-5 py-6 text-slate-950 lg:px-8">
+    <main className="min-h-screen text-slate-950">
       <AgentTaskAutoRefresh active={activeCount > 0} />
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
         <header className="flex flex-col gap-4 border-b border-slate-200 pb-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-sm font-medium text-cyan-700">
+            <div className="flex items-center gap-2 font-mono text-xs font-medium tracking-widest text-blue-700">
               <Bot className="h-4 w-4" aria-hidden="true" />
               Ecommerce Operations Agent
             </div>
@@ -126,7 +126,7 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
                 <select
                   name="workspace_id"
                   defaultValue={workspaceId}
-                  className="h-9 rounded-md border border-slate-200 bg-white px-3 text-sm"
+                  className="h-11 ui-panel border border-slate-200 bg-white px-4 text-sm"
                   aria-label="切换 Workspace"
                 >
                   {workspaces.map((item) => (
@@ -135,16 +135,16 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
                     </option>
                   ))}
                 </select>
-                <button className="ml-2 h-9 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium hover:bg-slate-50">
+                <button className="ml-2 h-11 ui-panel border border-slate-200 bg-white px-4 text-sm font-medium hover:bg-slate-50">
                   切换
                 </button>
               </form>
             ) : null}
-            <Link href="/" className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            <Link href="/" className="inline-flex h-11 items-center gap-2 ui-panel border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">
               <Home className="h-4 w-4" aria-hidden="true" />
               业务工作台
             </Link>
-            <span className="inline-flex h-9 items-center rounded-md bg-slate-950 px-3 text-sm font-medium text-white">
+            <span className="inline-flex h-11 items-center ui-panel bg-blue-900 px-4 text-sm font-medium text-white">
               {currentUser?.display_name ?? "当前用户"} · {workspace.workspace.name}
             </span>
           </div>
@@ -159,22 +159,22 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
           <Metric icon={ClipboardCheck} label="待处理审批" value={approvals.length} tone="text-amber-700" />
         </section>
 
-        <nav className="flex flex-wrap gap-2 rounded-md border border-slate-200 bg-white p-2 text-sm">
-          <a href="#agent-entry" className="rounded-md px-3 py-2 font-medium hover:bg-slate-100">Agent 入口</a>
-          <a href="#task-center" className="rounded-md px-3 py-2 font-medium hover:bg-slate-100">任务中心</a>
-          <a href="#approval-inbox" className="rounded-md px-3 py-2 font-medium hover:bg-slate-100">审批收件箱</a>
-          <a href="#memory" className="rounded-md px-3 py-2 font-medium hover:bg-slate-100">结构化记忆</a>
-          <a href="#catalog" className="rounded-md px-3 py-2 font-medium hover:bg-slate-100">Agent 目录</a>
+        <nav className="sticky top-14 z-20 flex gap-2 overflow-x-auto ui-panel border border-slate-200 bg-white/95 p-2 text-sm backdrop-blur">
+          <a href="#agent-entry" className="inline-flex h-10 shrink-0 items-center ui-panel bg-slate-100 px-4 font-medium hover:bg-blue-50 hover:text-blue-800">Agent 入口</a>
+          <a href="#task-center" className="inline-flex h-10 shrink-0 items-center ui-panel bg-slate-100 px-4 font-medium hover:bg-blue-50 hover:text-blue-800">任务中心</a>
+          <a href="#approval-inbox" className="inline-flex h-10 shrink-0 items-center ui-panel bg-slate-100 px-4 font-medium hover:bg-blue-50 hover:text-blue-800">审批收件箱</a>
+          <a href="#memory" className="inline-flex h-10 shrink-0 items-center ui-panel bg-slate-100 px-4 font-medium hover:bg-blue-50 hover:text-blue-800">结构化记忆</a>
+          <a href="#catalog" className="inline-flex h-10 shrink-0 items-center ui-panel bg-slate-100 px-4 font-medium hover:bg-blue-50 hover:text-blue-800">Agent 目录</a>
         </nav>
 
         <section id="agent-entry" className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-md border border-slate-200 bg-white p-5">
+          <div className="ui-panel border border-slate-200 bg-white p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-lg font-semibold">告诉协调 Agent 你的目标</h2>
                 <p className="mt-1 text-sm text-slate-500">协调 Agent 只从已注册工作流中路由，不会自由拼装高风险动作。</p>
               </div>
-              <ShieldCheck className="h-6 w-6 text-cyan-700" aria-hidden="true" />
+              <ShieldCheck className="h-6 w-6 text-blue-700" aria-hidden="true" />
             </div>
             <form action="/agent/tasks/create" method="post" className="mt-5 space-y-4">
               <input type="hidden" name="workspace_id" value={workspaceId} />
@@ -183,17 +183,17 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
                 required
                 disabled={!canEdit}
                 placeholder="例如：检查这款商品近期的库存和经营风险，并给出下一步建议"
-                className="min-h-28 w-full rounded-md border border-slate-300 bg-white px-3 py-3 text-sm outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 disabled:bg-slate-100"
+                className="min-h-28 w-full ui-panel border border-slate-300 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100"
               />
               <ContextSelectors products={products} stores={stores} disabled={!canEdit} />
-              <button type="submit" disabled={!canEdit} className="inline-flex h-10 items-center gap-2 rounded-md bg-cyan-700 px-4 text-sm font-medium text-white hover:bg-cyan-800 disabled:cursor-not-allowed disabled:bg-slate-300">
+              <button type="submit" disabled={!canEdit} className="inline-flex h-10 items-center gap-2 ui-panel bg-blue-700 px-4 text-sm font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-300">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 创建受控任务
               </button>
             </form>
           </div>
 
-          <div className="rounded-md border border-slate-200 bg-slate-950 p-5 text-white">
+          <div className="ui-panel border border-slate-200 bg-blue-900 p-5 text-white">
             <div className="flex items-center gap-2 text-sm font-medium text-cyan-300">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Harness 边界
             </div>
@@ -207,7 +207,7 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
                 ["人工协作", "R2/R3 数据库审批"],
                 ["质量闭环", "事件、评测和版本追踪"],
               ].map(([title, detail]) => (
-                <div key={title} className="rounded-md border border-slate-700 bg-slate-900 p-3">
+                <div key={title} className="ui-panel border border-slate-700 bg-slate-900 p-3">
                   <p className="font-medium text-white">{title}</p>
                   <p className="mt-1 text-xs text-slate-400">{detail}</p>
                 </div>
@@ -216,7 +216,7 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
           </div>
         </section>
 
-        <section className="rounded-md border border-slate-200 bg-white p-5">
+        <section className="ui-panel border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold">任务模板</h2>
@@ -226,17 +226,17 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {catalog?.workflows.map((workflow) => (
-              <form key={workflow.key} action="/agent/tasks/create" method="post" className="flex flex-col rounded-md border border-slate-200 p-4 hover:border-cyan-300">
+              <form key={workflow.key} action="/agent/tasks/create" method="post" className="flex flex-col ui-panel border border-slate-200 p-4 hover:border-cyan-300">
                 <input type="hidden" name="workspace_id" value={workspaceId} />
                 <input type="hidden" name="workflow_key" value={workflow.key} />
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-md bg-cyan-50 text-cyan-700"><Play className="h-4 w-4" aria-hidden="true" /></div>
-                  <span className={`rounded-md px-2 py-1 text-xs font-semibold ${riskTones[workflow.default_risk_level]}`}>{workflow.default_risk_level}</span>
+                  <div className="flex h-9 w-9 items-center justify-center ui-panel bg-cyan-50 text-blue-700"><Play className="h-4 w-4" aria-hidden="true" /></div>
+                  <span className={`ui-panel px-2 py-1 text-xs font-semibold ${riskTones[workflow.default_risk_level]}`}>{workflow.default_risk_level}</span>
                 </div>
                 <h3 className="mt-4 font-semibold">{workflow.title}</h3>
                 <p className="mt-2 min-h-10 text-sm leading-5 text-slate-500">{workflow.description}</p>
                 <div className="mt-3"><ContextSelectors products={products} stores={stores} compact disabled={!canEdit} /></div>
-                <button type="submit" disabled={!canEdit} className="mt-4 inline-flex h-9 items-center justify-center gap-2 rounded-md border border-slate-200 px-3 text-sm font-medium hover:bg-slate-50 disabled:text-slate-400">
+                <button type="submit" disabled={!canEdit} className="mt-4 inline-flex h-9 items-center justify-center gap-2 ui-panel border border-slate-200 px-3 text-sm font-medium hover:bg-slate-50 disabled:text-slate-400">
                   启动工作流 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </form>
@@ -244,18 +244,18 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
           </div>
         </section>
 
-        <section id="task-center" className="rounded-md border border-slate-200 bg-white p-5">
+        <section id="task-center" className="ui-panel border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between gap-4">
             <div><h2 className="text-lg font-semibold">任务中心</h2><p className="mt-1 text-sm text-slate-500">Task 表达业务目标，Run 表达实际执行和重试。</p></div>
             <Clock3 className="h-5 w-5 text-slate-400" aria-hidden="true" />
           </div>
           <div className="mt-5 space-y-3">
             {tasks.length === 0 ? <EmptyText text="还没有 Agent Task。" /> : tasks.map((task) => (
-              <details key={task.id} className="rounded-md border border-slate-200 p-4">
+              <details key={task.id} className="ui-panel border border-slate-200 p-4">
                 <summary className="cursor-pointer list-none">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div><p className="font-medium">#{task.id} {task.title}</p><p className="mt-1 text-xs text-slate-500">{task.workflow_key} · v{task.workflow_version} · {formatDate(task.created_at)}</p></div>
-                    <div className="flex items-center gap-2"><span className={`rounded-md px-2 py-1 text-xs font-medium ${riskTones[task.risk_level]}`}>{task.risk_level}</span><span className={`rounded-md px-2 py-1 text-xs font-medium ${statusTones[task.status]}`}>{statusLabels[task.status]}</span></div>
+                    <div className="flex items-center gap-2"><span className={`ui-panel px-2 py-1 text-xs font-medium ${riskTones[task.risk_level]}`}>{task.risk_level}</span><span className={`ui-panel px-2 py-1 text-xs font-medium ${statusTones[task.status]}`}>{statusLabels[task.status]}</span></div>
                   </div>
                 </summary>
                 <div className="mt-4 grid gap-4 border-t border-slate-100 pt-4 lg:grid-cols-2">
@@ -264,19 +264,19 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
                 </div>
                 {task.error ? <p className="mt-3 text-sm text-rose-700">{task.error}</p> : null}
                 {["queued", "running", "awaiting_approval"].includes(task.status) && canEdit ? (
-                  <form action={`/agent/tasks/${task.id}/cancel`} method="post" className="mt-3"><input type="hidden" name="workspace_id" value={workspaceId} /><button className="inline-flex h-8 items-center gap-2 rounded-md border border-rose-200 px-3 text-xs font-medium text-rose-700 hover:bg-rose-50"><XCircle className="h-3.5 w-3.5" aria-hidden="true" />取消任务</button></form>
+                  <form action={`/agent/tasks/${task.id}/cancel`} method="post" className="mt-3"><input type="hidden" name="workspace_id" value={workspaceId} /><button className="inline-flex h-8 items-center gap-2 ui-panel border border-rose-200 px-3 text-xs font-medium text-rose-700 hover:bg-rose-50"><XCircle className="h-3.5 w-3.5" aria-hidden="true" />取消任务</button></form>
                 ) : null}
               </details>
             ))}
           </div>
         </section>
 
-        <section id="approval-inbox" className="rounded-md border border-amber-200 bg-amber-50/40 p-5">
+        <section id="approval-inbox" className="ui-panel border border-amber-200 bg-amber-50/40 p-5">
           <div className="flex items-center gap-3"><ClipboardCheck className="h-5 w-5 text-amber-700" aria-hidden="true" /><div><h2 className="text-lg font-semibold">审批收件箱</h2><p className="mt-1 text-sm text-slate-600">R2/R3 副作用必须由策略层和数据库审批共同放行。</p></div></div>
           <div className="mt-5 space-y-3">
             {approvals.length === 0 ? <EmptyText text="当前没有待审批动作。" /> : approvals.map((approval) => (
-              <div key={approval.id} className="rounded-md border border-amber-200 bg-white p-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-medium">任务 #{approval.task_id} · {approval.action_key}</p><p className="mt-1 text-xs text-slate-500">Run #{approval.run_id} · {formatDate(approval.created_at)}</p></div><span className={`w-fit rounded-md px-2 py-1 text-xs font-semibold ${riskTones[approval.risk_level]}`}>{approval.risk_level}</span></div>
+              <div key={approval.id} className="ui-panel border border-amber-200 bg-white p-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-medium">任务 #{approval.task_id} · {approval.action_key}</p><p className="mt-1 text-xs text-slate-500">Run #{approval.run_id} · {formatDate(approval.created_at)}</p></div><span className={`w-fit ui-panel px-2 py-1 text-xs font-semibold ${riskTones[approval.risk_level]}`}>{approval.risk_level}</span></div>
                 <div className="mt-3"><JsonPanel title="审批内容" value={approval.request_payload} /></div>
                 {canEdit ? <div className="mt-4 flex flex-col gap-2"><ApprovalForm approvalId={approval.id} workspaceId={workspaceId} decision="approve" draftOutput={approval.request_payload.draft_output} /><ApprovalForm approvalId={approval.id} workspaceId={workspaceId} decision="reject" /></div> : null}
               </div>
@@ -285,31 +285,31 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
         </section>
 
         <section id="memory" className="grid gap-6 xl:grid-cols-[360px_1fr]">
-          <div className="rounded-md border border-slate-200 bg-white p-5">
+          <div className="ui-panel border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-2"><Brain className="h-5 w-5 text-violet-700" aria-hidden="true" /><h2 className="text-lg font-semibold">确认一条长期记忆</h2></div>
             <p className="mt-2 text-sm text-slate-500">只保存用户明确确认的结构化事实，不自动吸收全部聊天。</p>
             <form action="/agent/memories/create" method="post" className="mt-4 space-y-3">
               <input type="hidden" name="workspace_id" value={workspaceId} />
-              <select name="scope_type" className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"><option value="workspace">工作区</option><option value="store">店铺</option><option value="product">商品</option><option value="user">用户偏好</option></select>
-              <input name="scope_id" placeholder="范围 ID（工作区可留空）" className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm" />
-              <input name="memory_key" required placeholder="键，例如 brand_tone" className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm" />
-              <textarea name="memory_value" required placeholder="已确认的事实或偏好" className="min-h-24 w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
-              <button disabled={!canEdit} className="inline-flex h-9 items-center gap-2 rounded-md bg-violet-700 px-3 text-sm font-medium text-white disabled:bg-slate-300"><DatabaseZap className="h-4 w-4" aria-hidden="true" />保存记忆</button>
+              <select name="scope_type" className="h-10 w-full ui-panel border border-slate-300 bg-white px-3 text-sm"><option value="workspace">工作区</option><option value="store">店铺</option><option value="product">商品</option><option value="user">用户偏好</option></select>
+              <input name="scope_id" placeholder="范围 ID（工作区可留空）" className="h-10 w-full ui-panel border border-slate-300 px-3 text-sm" />
+              <input name="memory_key" required placeholder="键，例如 brand_tone" className="h-10 w-full ui-panel border border-slate-300 px-3 text-sm" />
+              <textarea name="memory_value" required placeholder="已确认的事实或偏好" className="min-h-24 w-full ui-panel border border-slate-300 px-3 py-2 text-sm" />
+              <button disabled={!canEdit} className="inline-flex h-9 items-center gap-2 ui-panel bg-violet-700 px-3 text-sm font-medium text-white disabled:bg-slate-300"><DatabaseZap className="h-4 w-4" aria-hidden="true" />保存记忆</button>
             </form>
           </div>
-          <div className="rounded-md border border-slate-200 bg-white p-5">
+          <div className="ui-panel border border-slate-200 bg-white p-5">
             <h2 className="text-lg font-semibold">有效记忆</h2>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {memories.length === 0 ? <EmptyText text="暂无已确认记忆。" /> : memories.map((memory) => <div key={memory.id} className="rounded-md border border-slate-200 p-4"><div className="flex items-center justify-between gap-3"><p className="font-medium">{memory.memory_key}</p><span className="text-xs text-slate-500">{memory.scope_type}:{memory.scope_id ?? workspaceId}</span></div><pre className="mt-3 overflow-auto whitespace-pre-wrap text-xs leading-5 text-slate-600">{JSON.stringify(memory.content, null, 2)}</pre></div>)}
+              {memories.length === 0 ? <EmptyText text="暂无已确认记忆。" /> : memories.map((memory) => <div key={memory.id} className="ui-panel border border-slate-200 p-4"><div className="flex items-center justify-between gap-3"><p className="font-medium">{memory.memory_key}</p><span className="text-xs text-slate-500">{memory.scope_type}:{memory.scope_id ?? workspaceId}</span></div><pre className="mt-3 overflow-auto whitespace-pre-wrap text-xs leading-5 text-slate-600">{JSON.stringify(memory.content, null, 2)}</pre></div>)}
             </div>
           </div>
         </section>
 
-        <section id="catalog" className="rounded-md border border-slate-200 bg-white p-5">
+        <section id="catalog" className="ui-panel border border-slate-200 bg-white p-5">
           <h2 className="text-lg font-semibold">内部专业 Agent 目录</h2>
           <p className="mt-1 text-sm text-slate-500">用户只与顶层 Agent 交互；专业 Agent 的版本和工具白名单可审计。</p>
           <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {catalog?.agents.map((agent) => <div key={agent.key} className="rounded-md border border-slate-200 p-4"><p className="font-medium">{humanizeAgent(agent.key)}</p><p className="mt-1 text-xs text-cyan-700">v{agent.version}</p><p className="mt-3 text-sm leading-5 text-slate-500">{agent.description}</p><p className="mt-3 text-xs text-slate-400">{agent.tools.length} 个允许工具</p></div>)}
+            {catalog?.agents.map((agent) => <div key={agent.key} className="ui-panel border border-slate-200 p-4"><p className="font-medium">{humanizeAgent(agent.key)}</p><p className="mt-1 text-xs text-blue-700">v{agent.version}</p><p className="mt-3 text-sm leading-5 text-slate-500">{agent.description}</p><p className="mt-3 text-xs text-slate-400">{agent.tools.length} 个允许工具</p></div>)}
           </div>
         </section>
       </div>
@@ -319,38 +319,38 @@ export default async function AgentCenter({ searchParams }: AgentCenterProps) {
 
 /** 渲染 ContextSelectors 组件，集中展示上下文选择器所需的数据、状态和操作入口。 */
 function ContextSelectors({ products, stores, compact = false, disabled = false }: { products: Array<{ id: number; name: string }>; stores: Array<{ id: number; name: string }>; compact?: boolean; disabled?: boolean }) {
-  return <div className={`grid gap-3 ${compact ? "" : "sm:grid-cols-2"}`}><select name="product_id" disabled={disabled} className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm disabled:bg-slate-100"><option value="">选择商品上下文</option>{products.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}</select><select name="store_id" disabled={disabled} className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm disabled:bg-slate-100"><option value="">选择店铺上下文</option>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select></div>;
+  return <div className={`grid gap-3 ${compact ? "" : "sm:grid-cols-2"}`}><select name="product_id" disabled={disabled} className="h-10 w-full ui-panel border border-slate-300 bg-white px-3 text-sm disabled:bg-slate-100"><option value="">选择商品上下文</option>{products.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}</select><select name="store_id" disabled={disabled} className="h-10 w-full ui-panel border border-slate-300 bg-white px-3 text-sm disabled:bg-slate-100"><option value="">选择店铺上下文</option>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select></div>;
 }
 
 /** 渲染 ApprovalForm 组件，集中展示审批表单所需的数据、状态和操作入口。 */
 function ApprovalForm({ approvalId, workspaceId, decision, draftOutput }: { approvalId: number; workspaceId: number; decision: "approve" | "reject"; draftOutput?: unknown }) {
   const approve = decision === "approve";
-  return <form action={`/agent/approvals/${approvalId}/decision`} method="post" className="space-y-2"><input type="hidden" name="workspace_id" value={workspaceId} /><input type="hidden" name="decision" value={decision} />{approve ? <textarea name="edited_output" defaultValue={JSON.stringify(draftOutput ?? {}, null, 2)} className="min-h-40 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-xs" aria-label="编辑后批准的结构化输出" /> : null}<button className={`inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium ${approve ? "bg-emerald-700 text-white hover:bg-emerald-800" : "border border-rose-200 bg-white text-rose-700 hover:bg-rose-50"}`}>{approve ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <XCircle className="h-4 w-4" aria-hidden="true" />}{approve ? "编辑后批准并恢复" : "拒绝"}</button></form>;
+  return <form action={`/agent/approvals/${approvalId}/decision`} method="post" className="space-y-2"><input type="hidden" name="workspace_id" value={workspaceId} /><input type="hidden" name="decision" value={decision} />{approve ? <textarea name="edited_output" defaultValue={JSON.stringify(draftOutput ?? {}, null, 2)} className="min-h-40 w-full ui-panel border border-slate-300 bg-white px-3 py-2 font-mono text-xs" aria-label="编辑后批准的结构化输出" /> : null}<button className={`inline-flex h-9 items-center gap-2 ui-panel px-3 text-sm font-medium ${approve ? "bg-emerald-700 text-white hover:bg-emerald-800" : "border border-rose-200 bg-white text-rose-700 hover:bg-rose-50"}`}>{approve ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <XCircle className="h-4 w-4" aria-hidden="true" />}{approve ? "编辑后批准并恢复" : "拒绝"}</button></form>;
 }
 
 /** 渲染 Metric 组件，集中展示指标所需的数据、状态和操作入口。 */
-function Metric({ icon: Icon, label, value, tone = "text-cyan-700" }: { icon: typeof Activity; label: string; value: number; tone?: string }) {
-  return <div className="rounded-md border border-slate-200 bg-white p-4"><div className="flex items-center justify-between"><p className="text-sm text-slate-500">{label}</p><Icon className={`h-4 w-4 ${tone}`} aria-hidden="true" /></div><p className="mt-2 text-2xl font-semibold">{value}</p></div>;
+function Metric({ icon: Icon, label, value, tone = "text-blue-700" }: { icon: typeof Activity; label: string; value: number; tone?: string }) {
+  return <div className="ui-panel border border-slate-200 bg-white p-4"><div className="flex items-center justify-between"><p className="text-sm text-slate-500">{label}</p><Icon className={`h-4 w-4 ${tone}`} aria-hidden="true" /></div><p className="mt-2 text-2xl font-semibold">{value}</p></div>;
 }
 
 /** 渲染 JsonPanel 组件，集中展示json面板所需的数据、状态和操作入口。 */
 function JsonPanel({ title, value }: { title: string; value: Record<string, unknown> }) {
-  return <div className="rounded-md bg-slate-50 p-3"><p className="text-xs font-semibold text-slate-500">{title}</p><pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap text-xs leading-5 text-slate-700">{Object.keys(value).length ? JSON.stringify(value, null, 2) : "暂无"}</pre></div>;
+  return <div className="ui-panel bg-slate-50 p-3"><p className="text-xs font-semibold text-slate-500">{title}</p><pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap text-xs leading-5 text-slate-700">{Object.keys(value).length ? JSON.stringify(value, null, 2) : "暂无"}</pre></div>;
 }
 
 /** 渲染 EmptyText 组件，集中展示空状态文本所需的数据、状态和操作入口。 */
-function EmptyText({ text }: { text: string }) { return <div className="rounded-md border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">{text}</div>; }
+function EmptyText({ text }: { text: string }) { return <div className="ui-panel border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">{text}</div>; }
 
 /** 渲染 EmptyWorkspace 组件，集中展示空状态Workspace所需的数据、状态和操作入口。 */
-function EmptyWorkspace() { return <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6"><div className="max-w-lg rounded-md border border-slate-200 bg-white p-8 text-center"><Bot className="mx-auto h-8 w-8 text-slate-400" /><h1 className="mt-4 text-xl font-semibold">暂无可用 Workspace</h1><p className="mt-2 text-sm text-slate-500">请先运行数据库迁移并为当前用户创建 WorkspaceMembership。</p></div></main>; }
+function EmptyWorkspace() { return <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6"><div className="max-w-lg ui-panel border border-slate-200 bg-white p-8 text-center"><Bot className="mx-auto h-8 w-8 text-slate-400" /><h1 className="mt-4 text-xl font-semibold">暂无可用 Workspace</h1><p className="mt-2 text-sm text-slate-500">请先运行数据库迁移并为当前用户创建 WorkspaceMembership。</p></div></main>; }
 
 /** 渲染 AgentServiceError 组件，集中展示Agent服务错误所需的数据、状态和操作入口。 */
-function AgentServiceError() { return <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6"><div className="max-w-lg rounded-md border border-rose-200 bg-white p-8 text-center"><XCircle className="mx-auto h-8 w-8 text-rose-600" /><h1 className="mt-4 text-xl font-semibold">Agent 服务暂不可用</h1><p className="mt-2 text-sm text-slate-500">请求未被伪装为空数据，请检查 API、权限或基础设施状态后重试。</p></div></main>; }
+function AgentServiceError() { return <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6"><div className="max-w-lg ui-panel border border-rose-200 bg-white p-8 text-center"><XCircle className="mx-auto h-8 w-8 text-rose-600" /><h1 className="mt-4 text-xl font-semibold">Agent 服务暂不可用</h1><p className="mt-2 text-sm text-slate-500">请求未被伪装为空数据，请检查 API、权限或基础设施状态后重试。</p></div></main>; }
 
 /** 渲染 ResultBanner 组件，集中展示结果提示横幅所需的数据、状态和操作入口。 */
 function ResultBanner({ result }: { result: string }) {
   const failed = result === "failed";
-  return <div className={`rounded-md border px-4 py-3 text-sm ${failed ? "border-rose-200 bg-rose-50 text-rose-700" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>{failed ? "操作失败，请检查输入和权限。" : "操作已提交，任务状态会持续更新。"}</div>;
+  return <div className={`ui-panel border px-4 py-3 text-sm ${failed ? "border-rose-200 bg-rose-50 text-rose-700" : "border-emerald-200 bg-emerald-50 text-emerald-800"}`}>{failed ? "操作失败，请检查输入和权限。" : "操作已提交，任务状态会持续更新。"}</div>;
 }
 
 /** 处理选择Workspace交互，维护必要状态并把副作用交给受控路由或后端 API。 */

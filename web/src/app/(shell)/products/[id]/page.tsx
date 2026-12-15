@@ -1,5 +1,4 @@
 import {
-  ArrowLeft,
   ArrowRight,
   Brain,
   CheckCircle2,
@@ -137,31 +136,26 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
   const canEdit = Boolean(currentUser?.permissions.can_edit);
 
   return (
-    <main className="min-h-screen bg-[#f7f8fb] px-5 py-6 text-slate-950 lg:px-8">
+    <main className="min-h-screen text-slate-950">
       <GenerationJobAutoRefresh active={hasActiveGenerationJobs} />
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
         <header className="flex flex-col gap-4 border-b border-slate-200 pb-5">
-          <Link href="/" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            返回商品池
-          </Link>
-
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-sm font-medium text-emerald-700">
+              <span className="inline-flex h-7 items-center ui-panel bg-emerald-100 px-3 text-xs font-semibold text-emerald-800">
                 {platformLabels[product.platform]} · {product.category ?? "未分类"}
-              </p>
+              </span>
               <h1 className="mt-2 text-2xl font-semibold tracking-normal text-slate-950 sm:text-3xl">
                 {product.name}
               </h1>
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.selling_points.length === 0 ? (
-                  <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-500">
+                  <span className="ui-panel bg-slate-100 px-2.5 py-1 text-xs text-slate-500">
                     暂无卖点
                   </span>
                 ) : (
                   product.selling_points.map((point) => (
-                    <span key={point} className="rounded-md bg-emerald-50 px-2.5 py-1 text-xs text-emerald-700">
+                    <span key={point} className="ui-panel bg-emerald-50 px-2.5 py-1 text-xs text-emerald-800">
                       {point}
                     </span>
                   ))
@@ -170,15 +164,15 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
             </div>
 
             <div className="grid grid-cols-3 gap-3 sm:w-[480px]">
-              <div className="rounded-md border border-slate-200 bg-white px-4 py-3">
+              <div className="ui-panel border border-slate-200 bg-white px-4 py-3">
                 <p className="text-xs text-slate-500">售价</p>
                 <p className="mt-1 text-xl font-semibold">{product.price ? `¥${product.price}` : "-"}</p>
               </div>
-              <div className="rounded-md border border-slate-200 bg-white px-4 py-3">
+              <div className="ui-panel border border-slate-200 bg-white px-4 py-3">
                 <p className="text-xs text-slate-500">竞品</p>
                 <p className="mt-1 text-xl font-semibold">{product.competitors.length}</p>
               </div>
-              <div className="rounded-md border border-slate-200 bg-white px-4 py-3">
+              <div className="ui-panel border border-slate-200 bg-white px-4 py-3">
                 <p className="text-xs text-slate-500">素材</p>
                 <p className="mt-1 text-xl font-semibold">{product.creative_plans.length}</p>
               </div>
@@ -189,7 +183,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         <ProductTabNav productId={product.id} activeTab={activeTab} />
         <ProductWorkflowPanel steps={workflowSteps} />
         {!canEdit ? (
-          <section className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <section className="ui-panel border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
             当前账号为只读权限，生成、保存、取消、重试和导入等写操作按钮已隐藏。
           </section>
         ) : null}
@@ -207,16 +201,16 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         {activeTab === "overview" ? (
         <section className="grid gap-6 lg:grid-cols-[420px_1fr]">
           <div className="grid gap-6">
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <ProductEditForm product={product} canEdit={canEdit} />
             </div>
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <SkuCreateForm productId={product.id} canEdit={canEdit} />
             </div>
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <CompetitorUrlImportForm productId={product.id} canEdit={canEdit} />
             </div>
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <CompetitorCreateForm productId={product.id} canEdit={canEdit} />
             </div>
           </div>
@@ -239,7 +233,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               mappingStatus={resolvedSearchParams?.mapping}
               canEdit={canEdit}
             />
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
             <CompetitorImportAlert
               competitorStatus={resolvedSearchParams?.competitor}
               importStatus={resolvedSearchParams?.competitor_import}
@@ -250,14 +244,14 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 <h2 className="text-lg font-semibold">竞品列表</h2>
                 <p className="mt-1 text-sm text-slate-500">先把市场参照物摆上桌面，后续分析才有抓手</p>
               </div>
-              <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="ui-panel bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                 {priceSpread.length > 0
                   ? `价格样本 ${Math.min(...priceSpread)}-${Math.max(...priceSpread)}`
                   : "待补充价格"}
               </span>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-md border border-slate-200">
+            <div className="mt-5 overflow-hidden ui-panel border border-slate-200">
               <div className="grid grid-cols-[1.2fr_0.7fr_0.6fr_1.1fr_1fr] bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-500">
                 <span>竞品</span>
                 <span>平台</span>
@@ -284,7 +278,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                             href={competitor.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-1 inline-flex items-center gap-1 text-xs text-sky-700 hover:text-sky-900"
+                            className="mt-1 inline-flex items-center gap-1 text-xs text-blue-700 hover:text-sky-900"
                           >
                             <LinkIcon className="h-3 w-3" aria-hidden="true" />
                             查看链接
@@ -300,7 +294,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                       <span className="line-clamp-2 text-slate-600">{competitor.title ?? "-"}</span>
                       <div className="flex flex-wrap gap-1.5">
                         {competitor.selling_points.slice(0, 3).map((point) => (
-                          <span key={point} className="rounded-md bg-sky-50 px-2 py-1 text-xs text-sky-700">
+                          <span key={point} className="ui-panel bg-sky-50 px-2 py-1 text-xs text-blue-700">
                             {point}
                           </span>
                         ))}
@@ -324,7 +318,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
 
         {activeTab === "diagnosis" ? (
         <section className="grid gap-6 lg:grid-cols-[1fr_360px]">
-          <div className="rounded-md border border-slate-200 bg-white p-6">
+          <div className="ui-panel border border-slate-200 bg-white p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h2 className="text-lg font-semibold">商品诊断</h2>
@@ -336,7 +330,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 <form action={`/products/${product.id}/diagnoses/generate`} method="post">
                   <button
                     type="submit"
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                    className="action-btn primary"
                   >
                     <Brain className="h-4 w-4" aria-hidden="true" />
                     生成诊断
@@ -347,12 +341,12 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
 
             {latestDiagnosis ? (
               <div className="mt-5 grid gap-4">
-                <div className="rounded-md border border-emerald-100 bg-emerald-50 p-4">
-                  <p className="text-xs font-medium text-emerald-700">定位判断</p>
+                <div className="ui-panel border border-emerald-100 bg-emerald-50 p-4">
+                  <p className="text-xs font-medium text-emerald-800">定位判断</p>
                   <p className="mt-2 text-sm leading-6 text-slate-800">{latestDiagnosis.positioning}</p>
                 </div>
 
-                <div className="rounded-md border border-slate-200 p-4">
+                <div className="ui-panel border border-slate-200 p-4">
                   <p className="text-xs font-medium text-slate-500">价格带判断</p>
                   <p className="mt-2 text-sm leading-6 text-slate-800">{latestDiagnosis.price_band}</p>
                 </div>
@@ -365,7 +359,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 </div>
 
                 {canEdit ? (
-                  <details className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2">
+                  <details className="ui-panel border border-slate-200 bg-slate-50 px-3 py-2">
                     <summary className="cursor-pointer text-sm font-medium text-slate-700">
                       编辑诊断
                     </summary>
@@ -374,15 +368,15 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 ) : null}
               </div>
             ) : (
-              <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+              <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
                 还没有诊断报告。建议补充至少 1-3 个竞品后生成第一版诊断。
               </div>
             )}
           </div>
 
           <div className="grid gap-4">
-          <div className="rounded-md border border-slate-200 bg-white p-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-emerald-100 text-emerald-700">
+          <div className="ui-panel border border-slate-200 bg-white p-4">
+            <div className="flex h-9 w-9 items-center justify-center ui-panel bg-emerald-100 text-emerald-800">
               <ImageIcon className="h-4 w-4" aria-hidden="true" />
             </div>
             <h3 className="mt-4 text-sm font-semibold text-slate-950">主图方案</h3>
@@ -393,7 +387,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               <form action={`/products/${product.id}/creative-plans/main-images/generate`} method="post">
                 <button
                   type="submit"
-                  className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white transition hover:bg-slate-800"
+                  className="action-btn generate block"
                 >
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   生成主图
@@ -401,8 +395,8 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               </form>
             ) : null}
           </div>
-          <div className="rounded-md border border-slate-200 bg-white p-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-violet-100 text-violet-700">
+          <div className="ui-panel border border-slate-200 bg-white p-4">
+            <div className="flex h-9 w-9 items-center justify-center ui-panel bg-violet-100 text-violet-700">
               <Video className="h-4 w-4" aria-hidden="true" />
             </div>
             <h3 className="mt-4 text-sm font-semibold text-slate-950">短视频脚本</h3>
@@ -413,7 +407,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               <form action={`/products/${product.id}/creative-plans/video-scripts/generate`} method="post">
                 <button
                   type="submit"
-                  className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white transition hover:bg-slate-800"
+                  className="action-btn generate block"
                 >
                   <Video className="h-3.5 w-3.5" aria-hidden="true" />
                   生成脚本
@@ -433,7 +427,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         {activeTab === "review" ? (
         <section className="grid gap-6 lg:grid-cols-[420px_1fr]">
           <div className="grid gap-6">
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <PerformanceRecordForm
                 productId={product.id}
                 creativePlans={product.creative_plans}
@@ -443,12 +437,12 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 canEdit={canEdit}
               />
             </div>
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <PerformanceImportForm productId={product.id} canEdit={canEdit} />
             </div>
           </div>
 
-          <div className="rounded-md border border-slate-200 bg-white p-6">
+          <div className="ui-panel border border-slate-200 bg-white p-6">
             <PerformanceImportAlert
               count={resolvedSearchParams?.count}
               importStatus={resolvedSearchParams?.import}
@@ -467,7 +461,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 <form action={`/products/${product.id}/review-reports/generate`} method="post">
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  className="action-btn primary"
                 >
                   <Megaphone className="h-4 w-4" aria-hidden="true" />
                   生成复盘
@@ -478,7 +472,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
 
             {latestReviewReport ? (
               <div className="mt-5 grid gap-4">
-                <div className="rounded-md border border-amber-100 bg-amber-50 p-4">
+                <div className="ui-panel border border-amber-100 bg-amber-50 p-4">
                   <p className="text-xs font-medium text-amber-700">
                     {latestReviewReport.period_start} 至 {latestReviewReport.period_end}
                   </p>
@@ -491,7 +485,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 </div>
 
                 {canEdit ? (
-                  <details className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2">
+                  <details className="ui-panel border border-slate-200 bg-slate-50 px-3 py-2">
                   <summary className="cursor-pointer text-sm font-medium text-slate-700">
                     编辑复盘
                   </summary>
@@ -500,12 +494,12 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 ) : null}
               </div>
             ) : (
-              <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+              <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
                 暂无复盘报告。先录入一条经营数据，再生成复盘。
               </div>
             )}
 
-            <div className="mt-6 overflow-hidden rounded-md border border-slate-200">
+            <div className="mt-6 overflow-hidden ui-panel border border-slate-200">
               <div className="grid grid-cols-[1fr_0.9fr_0.8fr_0.8fr_0.55fr_0.55fr_0.55fr_0.55fr] bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-500">
                 <span>周期</span>
                 <span>实验</span>
@@ -558,9 +552,9 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         {activeTab === "links" ? (
         <section className="grid gap-6 lg:grid-cols-[420px_1fr]">
           <div className="grid gap-6">
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-emerald-600 text-white">
+                <div className="flex h-9 w-9 items-center justify-center ui-panel bg-emerald-600 text-white">
                   <LinkIcon className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div>
@@ -572,7 +566,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 <form action={`/products/${product.id}/promotion-links/generate`} method="post" className="mt-4">
                 <button
                   type="submit"
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  className="action-btn primary block"
                 >
                   <LinkIcon className="h-4 w-4" aria-hidden="true" />
                   生成链接
@@ -581,12 +575,12 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               ) : null}
             </div>
 
-            <div className="rounded-md border border-slate-200 bg-white p-6">
+            <div className="ui-panel border border-slate-200 bg-white p-6">
               <PromotionLinkCreateForm productId={product.id} canEdit={canEdit} />
             </div>
           </div>
 
-          <div className="rounded-md border border-slate-200 bg-white p-6">
+          <div className="ui-panel border border-slate-200 bg-white p-6">
             <PromotionLinkAlert status={resolvedSearchParams?.links} />
             <PromotionLinkAttributionPanel
               links={product.promotion_links}
@@ -599,7 +593,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                   管理商品承接、短视频投放、主图测试和私域转发链接
                 </p>
               </div>
-              <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="ui-panel bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                 {product.promotion_links.length} 个链接
               </span>
             </div>
@@ -611,7 +605,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 ))}
               </div>
             ) : (
-              <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+              <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
                 还没有推荐链接。可以先生成一组系统链接，或手动添加平台推广链接。
               </div>
             )}
@@ -620,7 +614,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         ) : null}
 
         {activeTab === "ads" ? (
-        <section className="rounded-md border border-slate-200 bg-white p-6">
+        <section className="ui-panel border border-slate-200 bg-white p-6">
           <AdWorkflowPanel product={product} />
           <AdLinkRecommendationPanel
             links={product.promotion_links}
@@ -654,7 +648,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               <form action={`/products/${product.id}/ad-recommendations/generate`} method="post">
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="action-btn primary"
               >
                 <Megaphone className="h-4 w-4" aria-hidden="true" />
                 生成投放建议
@@ -665,19 +659,19 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
 
           {latestAdRecommendation ? (
             <div className="mt-5 grid gap-4">
-              <div className="rounded-md border border-emerald-100 bg-emerald-50 p-4">
-                <p className="text-xs font-medium text-emerald-700">
+              <div className="ui-panel border border-emerald-100 bg-emerald-50 p-4">
+                <p className="text-xs font-medium text-emerald-800">
                   {latestAdRecommendation.source === "llm" ? "LLM 生成" : "规则生成"}
                 </p>
                 <p className="mt-2 text-sm leading-6 text-slate-800">{latestAdRecommendation.summary}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <span
-                    className={`${adRecommendationConfirmationTone(latestAdRecommendation.confirmation_status)} rounded-md px-2 py-1 text-xs font-medium`}
+                    className={`${adRecommendationConfirmationTone(latestAdRecommendation.confirmation_status)} ui-panel px-2 py-1 text-xs font-medium`}
                   >
                     {adRecommendationConfirmationLabel(latestAdRecommendation.confirmation_status)}
                   </span>
                   {latestAdRecommendation.confirmed_at ? (
-                    <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-500">
+                    <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-500">
                       {formatDateTime(latestAdRecommendation.confirmed_at)}
                     </span>
                   ) : null}
@@ -696,7 +690,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 <AdTextList title="下一步动作" items={contentList(latestAdRecommendation.content, "next_steps")} accent />
               </div>
               {canEdit ? (
-                <details className="rounded-md border border-slate-200 bg-white px-4 py-3">
+                <details className="ui-panel border border-slate-200 bg-white px-4 py-3">
                 <summary className="cursor-pointer text-sm font-medium text-slate-700">人工确认建议</summary>
                 <form
                   action={`/products/${product.id}/ad-recommendations/${latestAdRecommendation.id}/confirmation`}
@@ -709,7 +703,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                       name="confirmation_note"
                       defaultValue={latestAdRecommendation.confirmation_note ?? ""}
                       rows={2}
-                      className="resize-y rounded-md border border-slate-200 px-2 py-2 text-sm leading-5 outline-none focus:border-slate-400"
+                      className="resize-y ui-panel border border-slate-200 px-2 py-2 text-sm leading-5 outline-none focus:border-slate-400"
                       placeholder="记录确认人判断、预算边界或暂不执行原因"
                     />
                   </label>
@@ -718,7 +712,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                       type="submit"
                       name="confirmation_status"
                       value="confirmed"
-                      className="h-9 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+                      className="action-btn primary compact"
                     >
                       确认建议
                     </button>
@@ -726,7 +720,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                       type="submit"
                       name="confirmation_status"
                       value="rejected"
-                      className="h-9 rounded-md border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                      className="action-btn secondary compact"
                     >
                       暂不采纳
                     </button>
@@ -736,7 +730,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               ) : null}
             </div>
           ) : (
-            <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+            <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
               还没有投放建议。建议先生成诊断、主图/视频方案，并录入至少一条经营数据。
             </div>
           )}
@@ -744,7 +738,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         ) : null}
 
         {activeTab === "assets" ? (
-        <section className="rounded-md border border-slate-200 bg-white p-6">
+        <section className="ui-panel border border-slate-200 bg-white p-6">
             <AssetsSyncAlert status={resolvedSearchParams?.assets} />
             <AssetAttributionPanel
               assets={product.generated_assets}
@@ -766,13 +760,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 <form action={`/products/${product.id}/assets/sync`} method="post">
                 <button
                   type="submit"
-                  className="h-8 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="action-btn sync compact"
                 >
                   同步历史素材
                 </button>
                 </form>
               ) : null}
-              <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="ui-panel bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                 {assetLibrary.length} 个素材
               </span>
             </div>
@@ -781,7 +775,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
           {assetLibrary.length > 0 ? (
             <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {assetLibrary.map((asset) => (
-                <div key={asset.url} className="overflow-hidden rounded-md border border-slate-200 bg-slate-50">
+                <div key={asset.url} className="overflow-hidden ui-panel border border-slate-200 bg-slate-50">
                   {asset.kind === "image" ? (
                     <a href={absoluteMediaUrl(asset.url)} target="_blank" rel="noreferrer">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -801,10 +795,10 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                   <div className="space-y-2 px-3 py-3">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-slate-950">{asset.title}</p>
-                      <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+                      <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-600">
                         {asset.kind === "image" ? "主图" : "视频"}
                       </span>
-                      <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+                      <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-600">
                         V{asset.assetVersion}
                       </span>
                     </div>
@@ -814,22 +808,22 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {asset.status ? (
-                        <span className={`${assetStatusTone(asset.status)} rounded-md px-2 py-1 text-xs`}>
+                        <span className={`${assetStatusTone(asset.status)} ui-panel px-2 py-1 text-xs`}>
                           {asset.status}
                         </span>
                       ) : null}
                       {asset.rating ? (
-                        <span className="rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-700">
+                        <span className="ui-panel bg-amber-50 px-2 py-1 text-xs text-amber-700">
                           {asset.rating} 分
                         </span>
                       ) : null}
                       {asset.tags.map((tag) => (
-                        <span key={tag} className="rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+                        <span key={tag} className="ui-panel bg-white px-2 py-1 text-xs text-slate-600">
                           {tag}
                         </span>
                       ))}
                       {asset.usageContexts.map((context) => (
-                        <span key={context} className="rounded-md bg-sky-50 px-2 py-1 text-xs text-sky-700">
+                        <span key={context} className="ui-panel bg-sky-50 px-2 py-1 text-xs text-blue-700">
                           {context}
                         </span>
                       ))}
@@ -839,11 +833,11 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                       href={absoluteMediaUrl(asset.url)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="inline-flex h-8 items-center ui-panel border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
                     >
                       打开素材
                     </a>
-                    <details className="rounded-md border border-slate-200 bg-white px-3 py-2">
+                    <details className="ui-panel border border-slate-200 bg-white px-3 py-2">
                       <summary className="cursor-pointer text-xs font-medium text-slate-700">评价素材</summary>
                       {canEdit ? (
                         <form
@@ -862,7 +856,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                               min="1"
                               max="5"
                               defaultValue={asset.rating ?? ""}
-                              className="h-9 rounded-md border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
+                              className="h-9 ui-panel border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
                             />
                           </label>
                           <label className="grid gap-1.5">
@@ -870,7 +864,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                             <select
                               name="status"
                               defaultValue={asset.status || "待评估"}
-                              className="h-9 rounded-md border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
+                              className="h-9 ui-panel border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
                             >
                               <option value="待评估">待评估</option>
                               <option value="通过">通过</option>
@@ -887,7 +881,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                               type="number"
                               min="1"
                               defaultValue={asset.assetVersion}
-                              className="h-9 rounded-md border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
+                              className="h-9 ui-panel border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
                             />
                           </label>
                           <label className="grid gap-1.5">
@@ -895,7 +889,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                             <input
                               name="usage_contexts"
                               defaultValue={asset.usageContexts.join("，")}
-                              className="h-9 rounded-md border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
+                              className="h-9 ui-panel border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
                               placeholder="冷启动，人群测试，复测"
                             />
                           </label>
@@ -905,7 +899,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                           <input
                             name="tags"
                             defaultValue={asset.tags.join("，")}
-                            className="h-9 rounded-md border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
+                            className="h-9 ui-panel border border-slate-200 px-2 text-sm outline-none focus:border-slate-400"
                             placeholder="通勤，控油，高点击潜力"
                           />
                         </label>
@@ -915,13 +909,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                             name="note"
                             defaultValue={asset.note}
                             rows={2}
-                            className="resize-y rounded-md border border-slate-200 px-2 py-2 text-sm leading-5 outline-none focus:border-slate-400"
+                            className="resize-y ui-panel border border-slate-200 px-2 py-2 text-sm leading-5 outline-none focus:border-slate-400"
                             placeholder="记录适合投放的人群、需要优化的问题或复盘观察"
                           />
                         </label>
                         <button
                           type="submit"
-                          className="h-9 w-fit rounded-md bg-slate-950 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+                          className="action-btn compact primary"
                         >
                           保存评价
                         </button>
@@ -933,7 +927,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               ))}
             </div>
           ) : (
-            <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+            <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
               还没有生成素材。可以先到主图或视频 Tab 生成第一批草稿。
             </div>
           )}
@@ -941,7 +935,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         ) : null}
 
         {activeTab === "jobs" ? (
-        <section className="rounded-md border border-slate-200 bg-white p-6">
+        <section className="ui-panel border border-slate-200 bg-white p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold">生成任务中心</h2>
@@ -949,13 +943,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 查看当前商品所有图片和视频生成任务，包括状态、结果、错误和重试入口
               </p>
             </div>
-            <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+            <span className="ui-panel bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
               {product.generation_jobs.length + product.public_link_parse_tasks.length} 个任务
             </span>
           </div>
 
           {product.generation_jobs.length > 0 ? (
-            <div className="mt-5 overflow-hidden rounded-md border border-slate-200">
+            <div className="mt-5 overflow-hidden ui-panel border border-slate-200">
               <div className="grid grid-cols-[80px_90px_110px_1fr_170px] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">
                 <span>ID</span>
                 <span>类型</span>
@@ -978,7 +972,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                           href={absoluteMediaUrl(jobResultUrl(job) || "")}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-sky-700 hover:text-sky-900"
+                          className="text-blue-700 hover:text-sky-900"
                         >
                           打开生成结果
                         </a>
@@ -993,7 +987,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         href={`/products/${product.id}/generation-jobs/${job.id}`}
-                        className="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        className="inline-flex h-8 items-center ui-panel border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
                       >
                         详情
                       </Link>
@@ -1002,7 +996,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                           <input type="hidden" name="tab" value="jobs" />
                           <button
                             type="submit"
-                            className="h-8 rounded-md bg-slate-950 px-3 text-xs font-medium text-white hover:bg-slate-800"
+                            className="action-btn primary compact"
                           >
                             重试
                           </button>
@@ -1012,7 +1006,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                           <input type="hidden" name="tab" value="jobs" />
                           <button
                             type="submit"
-                            className="h-8 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                            className="action-btn secondary compact"
                           >
                             取消
                           </button>
@@ -1026,7 +1020,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               </div>
             </div>
           ) : (
-            <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+            <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
               还没有生成任务。可以先到主图或视频 Tab 创建第一条生成任务。
             </div>
           )}
@@ -1037,13 +1031,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 <h3 className="text-sm font-semibold text-slate-950">公开链接解析任务</h3>
                 <p className="mt-1 text-sm text-slate-500">用于把用户提交的公开商品页异步解析成竞品档案</p>
               </div>
-              <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="ui-panel bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                 {product.public_link_parse_tasks.length} 个任务
               </span>
             </div>
 
             {product.public_link_parse_tasks.length > 0 ? (
-              <div className="mt-4 overflow-hidden rounded-md border border-slate-200">
+              <div className="mt-4 overflow-hidden ui-panel border border-slate-200">
                 <div className="grid grid-cols-[80px_110px_1fr_1.2fr] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">
                   <span>ID</span>
                   <span>状态</span>
@@ -1058,7 +1052,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                     >
                       <span className="font-medium text-slate-700">#{task.id}</span>
                       <LinkParseTaskStatusBadge status={task.status} />
-                      <a href={task.url} target="_blank" rel="noreferrer" className="truncate text-sky-700 hover:text-sky-900">
+                      <a href={task.url} target="_blank" rel="noreferrer" className="truncate text-blue-700 hover:text-sky-900">
                         {task.url}
                       </a>
                       {task.error ? (
@@ -1075,7 +1069,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                 </div>
               </div>
             ) : (
-              <div className="mt-4 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+              <div className="mt-4 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
                 还没有公开链接解析任务。可以在概览里提交竞品链接。
               </div>
             )}
@@ -1084,7 +1078,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         ) : null}
 
         {activeTab === "video" ? (
-        <section className="rounded-md border border-slate-200 bg-white p-6">
+        <section className="ui-panel border border-slate-200 bg-white p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold">短视频脚本</h2>
@@ -1093,13 +1087,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="ui-panel bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                 {videoScripts.length > 0 ? `最近 ${videoScripts.length} 条脚本` : "待生成"}
               </span>
               <form action={`/products/${product.id}/creative-plans/video-scripts/generate`} method="post">
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  className="action-btn primary"
                 >
                   <Video className="h-4 w-4" aria-hidden="true" />
                   生成脚本
@@ -1109,13 +1103,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
           </div>
 
           {videoScripts.length === 0 ? (
-            <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+            <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
               还没有短视频脚本。建议先有诊断和主图方向后再生成。
             </div>
           ) : (
             <div className="mt-5 grid gap-4">
               {videoScripts.map((script) => (
-                <div key={script.id} className="rounded-md border border-slate-200 p-4">
+                <div key={script.id} className="ui-panel border border-slate-200 p-4">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <p className="text-base font-semibold text-slate-950">{script.title}</p>
@@ -1124,21 +1118,21 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                       </p>
                     </div>
                     <div className="grid gap-2">
-                      <span className="w-fit rounded-md bg-violet-50 px-2 py-1 text-xs text-violet-700">
+                      <span className="w-fit ui-panel bg-violet-50 px-2 py-1 text-xs text-violet-700">
                         {planValue(script.content, "duration_seconds")}s
                       </span>
                       <CreativePlanStatusActions productId={product.id} plan={script} tab="video" canEdit={canEdit} />
                     </div>
                   </div>
 
-                  <div className="mt-4 rounded-md bg-violet-50 px-3 py-2">
+                  <div className="mt-4 ui-panel bg-violet-50 px-3 py-2">
                     <p className="text-xs font-medium text-violet-700">开头钩子</p>
                     <p className="mt-1 text-sm leading-6 text-slate-800">
                       {planText(script.content, "hook")}
                     </p>
                   </div>
 
-                  <div className="mt-4 overflow-hidden rounded-md border border-slate-200">
+                  <div className="mt-4 overflow-hidden ui-panel border border-slate-200">
                     <div className="grid grid-cols-[90px_1fr_1fr] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">
                       <span>镜头</span>
                       <span>画面</span>
@@ -1166,7 +1160,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                         <form action={`/products/${product.id}/creative-plans/${script.id}/videos/generate`} method="post">
                         <button
                           type="submit"
-                          className="inline-flex h-8 items-center justify-center gap-2 rounded-md bg-violet-600 px-3 text-xs font-semibold text-white transition hover:bg-violet-700"
+                          className="action-btn generate compact"
                         >
                           <Video className="h-3.5 w-3.5" aria-hidden="true" />
                           生成视频草稿
@@ -1179,7 +1173,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                         {generatedVideos(script.content).map((video) => (
                           <div
                             key={video.url}
-                            className="overflow-hidden rounded-md border border-slate-200 bg-slate-50"
+                            className="overflow-hidden ui-panel border border-slate-200 bg-slate-50"
                           >
                             <video
                               src={absoluteMediaUrl(video.url)}
@@ -1193,7 +1187,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                         ))}
                       </div>
                     ) : (
-                      <div className="mt-3 rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-5 text-center text-sm text-slate-500">
+                      <div className="mt-3 ui-panel border border-dashed border-slate-300 bg-slate-50 px-3 py-5 text-center text-sm text-slate-500">
                         还没有视频草稿。确认脚本后可先生成 1 条测试视频。
                       </div>
                     )}
@@ -1205,7 +1199,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                       <p className="text-xs font-medium text-slate-500">卖点证明</p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {planList(script.content, "selling_point_proof").map((point) => (
-                          <span key={point} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
+                          <span key={point} className="ui-panel bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
                             {point}
                           </span>
                         ))}
@@ -1215,7 +1209,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                   </div>
 
                   {canEdit ? (
-                    <details className="mt-4 rounded-md border border-slate-200 bg-slate-50 px-3 py-2">
+                    <details className="mt-4 ui-panel border border-slate-200 bg-slate-50 px-3 py-2">
                     <summary className="cursor-pointer text-sm font-medium text-slate-700">
                       编辑脚本
                     </summary>
@@ -1230,7 +1224,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         ) : null}
 
         {activeTab === "main-images" ? (
-        <section className="rounded-md border border-slate-200 bg-white p-6">
+        <section className="ui-panel border border-slate-200 bg-white p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold">主图方案</h2>
@@ -1239,13 +1233,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="ui-panel bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                 {mainImagePlans.length > 0 ? `最近 ${mainImagePlans.length} 个方案` : "待生成"}
               </span>
               <form action={`/products/${product.id}/creative-plans/main-images/generate`} method="post">
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  className="action-btn primary"
                 >
                   <ImageIcon className="h-4 w-4" aria-hidden="true" />
                   生成主图
@@ -1255,13 +1249,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
           </div>
 
           {mainImagePlans.length === 0 ? (
-            <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+            <div className="mt-5 ui-panel border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
               还没有主图方案。建议先生成诊断，再点击右侧“生成主图”。
             </div>
           ) : (
             <div className="mt-5 grid gap-4 lg:grid-cols-2">
               {mainImagePlans.map((plan) => (
-                <div key={plan.id} className="rounded-md border border-slate-200 p-4">
+                <div key={plan.id} className="ui-panel border border-slate-200 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-base font-semibold text-slate-950">{plan.title}</p>
@@ -1283,7 +1277,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                     <p className="text-xs font-medium text-slate-500">证明点</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {planList(plan.content, "proof_points").map((point) => (
-                        <span key={point} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
+                        <span key={point} className="ui-panel bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
                           {point}
                         </span>
                       ))}
@@ -1298,7 +1292,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                         <form action={`/products/${product.id}/creative-plans/${plan.id}/images/generate`} method="post">
                         <button
                           type="submit"
-                          className="inline-flex h-8 items-center justify-center gap-2 rounded-md bg-emerald-600 px-3 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                          className="action-btn create compact"
                         >
                           <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                           生成图片草稿
@@ -1314,7 +1308,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                             href={absoluteImageUrl(image.url)}
                             target="_blank"
                             rel="noreferrer"
-                            className="group overflow-hidden rounded-md border border-slate-200 bg-slate-50"
+                            className="group overflow-hidden ui-panel border border-slate-200 bg-slate-50"
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -1329,7 +1323,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                         ))}
                       </div>
                     ) : (
-                      <div className="mt-3 rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-6 text-center text-sm text-slate-500">
+                      <div className="mt-3 ui-panel border border-dashed border-slate-300 bg-slate-50 px-3 py-6 text-center text-sm text-slate-500">
                         还没有图片草稿。确认提示词后可先生成 1 张测试图。
                       </div>
                     )}
@@ -1337,7 +1331,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                   </div>
 
                   {canEdit ? (
-                    <details className="mt-4 rounded-md border border-slate-200 bg-slate-50 px-3 py-2">
+                    <details className="mt-4 ui-panel border border-slate-200 bg-slate-50 px-3 py-2">
                     <summary className="cursor-pointer text-sm font-medium text-slate-700">
                       编辑方案
                     </summary>
@@ -1360,6 +1354,7 @@ function resolveProductTab(tab: string | undefined): ProductTabKey {
   return productTabs.some((item) => item.key === tab) ? (tab as ProductTabKey) : "overview";
 }
 
+
 /** 渲染 ProductTabNav 组件，集中展示商品页签nav所需的数据、状态和操作入口。 */
 function ProductTabNav({
   productId,
@@ -1369,18 +1364,18 @@ function ProductTabNav({
   activeTab: ProductTabKey;
 }) {
   return (
-    <nav className="overflow-x-auto border-b border-slate-200" aria-label="商品运营工作区">
-      <div className="flex min-w-max gap-1">
+    <nav className="sticky top-14 z-30 -mx-2 overflow-x-auto border-b border-slate-200 bg-white/95 px-2 py-2 backdrop-blur" aria-label="商品运营工作区">
+      <div className="flex min-w-max gap-1 rounded-[14px] border border-slate-200 bg-slate-50 p-1 shadow-sm">
         {productTabs.map((tab) => {
           const isActive = tab.key === activeTab;
           return (
             <Link
               key={tab.key}
               href={`/products/${productId}?tab=${tab.key}`}
-              className={`inline-flex h-11 items-center border-b-2 px-4 text-sm font-medium transition ${
+              className={`inline-flex h-11 items-center rounded-[10px] px-4 text-sm font-medium shadow-none transition ${
                 isActive
-                  ? "border-slate-950 text-slate-950"
-                  : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"
+                  ? "bg-blue-900 text-white"
+                  : "bg-transparent text-slate-600 hover:bg-white hover:text-blue-800"
               }`}
             >
               {tab.label}
@@ -1409,10 +1404,10 @@ function ProductWorkflowPanel({
   const nextStep = steps.find((step) => !step.done) ?? steps[steps.length - 1];
 
   return (
-    <section className="rounded-md border border-slate-200 bg-white p-4">
+    <section className="ui-panel border border-slate-200 bg-white p-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-cyan-700 text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center ui-panel bg-blue-700 text-white">
             <ClipboardList className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
@@ -1422,7 +1417,7 @@ function ProductWorkflowPanel({
         </div>
         <Link
           href={nextStep.href}
-          className="inline-flex h-9 w-fit items-center gap-2 rounded-md bg-slate-950 px-3 text-sm font-medium text-white hover:bg-slate-800"
+          className="action-btn primary"
         >
           {nextStep.done ? "查看复盘" : "继续处理"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1434,14 +1429,14 @@ function ProductWorkflowPanel({
           <Link
             key={step.key}
             href={step.href}
-            className={`rounded-md border px-3 py-3 transition ${
+            className={`ui-panel border px-3 py-3 transition ${
               step.done ? "border-emerald-100 bg-emerald-50" : "border-slate-200 bg-white hover:bg-slate-50"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm font-medium text-slate-950">{step.title}</p>
               {step.done ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-800" aria-hidden="true" />
               ) : (
                 <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
               )}
@@ -1528,13 +1523,13 @@ function DiagnosisList({
   accent?: boolean;
 }) {
   return (
-    <div className="rounded-md border border-slate-200 p-4">
+    <div className="ui-panel border border-slate-200 p-4">
       <p className="text-sm font-semibold text-slate-950">{title}</p>
       <div className="mt-3 space-y-2">
         {items.map((item) => (
           <p
             key={item}
-            className={`rounded-md px-3 py-2 text-sm leading-6 ${
+            className={`ui-panel px-3 py-2 text-sm leading-6 ${
               accent ? "bg-emerald-50 text-emerald-800" : "bg-slate-50 text-slate-700"
             }`}
           >
@@ -1557,13 +1552,13 @@ function ReviewList({
   accent?: boolean;
 }) {
   return (
-    <div className="rounded-md border border-slate-200 p-4">
+    <div className="ui-panel border border-slate-200 p-4">
       <p className="text-sm font-semibold text-slate-950">{title}</p>
       <div className="mt-3 space-y-2">
         {items.map((item) => (
           <p
             key={item}
-            className={`rounded-md px-3 py-2 text-sm leading-6 ${
+            className={`ui-panel px-3 py-2 text-sm leading-6 ${
               accent ? "bg-amber-50 text-amber-800" : "bg-slate-50 text-slate-700"
             }`}
           >
@@ -1586,13 +1581,13 @@ function AdTextList({
   accent?: boolean;
 }) {
   return (
-    <div className="rounded-md border border-slate-200 p-4">
+    <div className="ui-panel border border-slate-200 p-4">
       <p className="text-sm font-semibold text-slate-950">{title}</p>
       <div className="mt-3 space-y-2">
         {items.map((item) => (
           <p
             key={item}
-            className={`rounded-md px-3 py-2 text-sm leading-6 ${
+            className={`ui-panel px-3 py-2 text-sm leading-6 ${
               accent ? "bg-emerald-50 text-emerald-800" : "bg-slate-50 text-slate-700"
             }`}
           >
@@ -1607,11 +1602,11 @@ function AdTextList({
 /** 渲染 AdObjectList 组件，集中展示投放对象列表所需的数据、状态和操作入口。 */
 function AdObjectList({ title, items }: { title: string; items: Record<string, unknown>[] }) {
   return (
-    <div className="rounded-md border border-slate-200 p-4">
+    <div className="ui-panel border border-slate-200 p-4">
       <p className="text-sm font-semibold text-slate-950">{title}</p>
       <div className="mt-3 space-y-3">
         {items.map((item, index) => (
-          <div key={`${title}-${index}`} className="rounded-md bg-slate-50 px-3 py-3">
+          <div key={`${title}-${index}`} className="ui-panel bg-slate-50 px-3 py-3">
             <p className="text-sm font-medium text-slate-900">
               {contentObjectText(item, "name") || `方案 ${index + 1}`}
             </p>
@@ -1627,7 +1622,7 @@ function AdObjectList({ title, items }: { title: string; items: Record<string, u
               ]
                 .filter(Boolean)
                 .map((value) => (
-                  <span key={value} className="rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+                  <span key={value} className="ui-panel bg-white px-2 py-1 text-xs text-slate-600">
                     {value}
                   </span>
                 ))}
@@ -1644,18 +1639,18 @@ function BudgetPlan({ content }: { content: Record<string, unknown> }) {
   const value = content.budget_plan;
   const budget = value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
   return (
-    <div className="rounded-md border border-slate-200 p-4">
+    <div className="ui-panel border border-slate-200 p-4">
       <p className="text-sm font-semibold text-slate-950">预算计划</p>
       <div className="mt-3 space-y-2">
-        <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm leading-6 text-emerald-800">
+        <p className="ui-panel bg-emerald-50 px-3 py-2 text-sm leading-6 text-emerald-800">
           {contentObjectText(budget, "daily_budget") || "先用小预算测试。"}
         </p>
         {contentObjectList(budget, "allocation").map((item) => (
-          <p key={item} className="rounded-md bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-700">
+          <p key={item} className="ui-panel bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-700">
             {item}
           </p>
         ))}
-        <p className="rounded-md bg-rose-50 px-3 py-2 text-sm leading-6 text-rose-800">
+        <p className="ui-panel bg-rose-50 px-3 py-2 text-sm leading-6 text-rose-800">
           {contentObjectText(budget, "stop_loss_rule") || "到达止损线及时暂停。"}
         </p>
       </div>
@@ -1669,7 +1664,7 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
     return (
       <div>
         <h2 className="text-base font-semibold text-slate-950">手动添加链接</h2>
-        <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p className="mt-2 ui-panel border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
           当前账号为只读权限，不能添加推荐链接。
         </p>
       </div>
@@ -1679,7 +1674,7 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
   return (
     <form action={`/products/${productId}/promotion-links/create`} method="post" className="space-y-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-md bg-sky-600 text-white">
+        <div className="flex h-9 w-9 items-center justify-center ui-panel bg-sky-600 text-white">
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </div>
         <div>
@@ -1693,7 +1688,7 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
         <input
           name="label"
           required
-          className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+          className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           placeholder="例如：6月短视频A组链接"
         />
       </label>
@@ -1704,7 +1699,7 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
           name="url"
           required
           type="url"
-          className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+          className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           placeholder="https://..."
         />
       </label>
@@ -1715,7 +1710,7 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
           <select
             name="link_type"
             defaultValue="landing"
-            className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+            className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           >
             <option value="landing">承接页</option>
             <option value="tracking">投放追踪</option>
@@ -1728,7 +1723,7 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
           <span className="text-sm font-medium text-slate-700">场景</span>
           <input
             name="scenario"
-            className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+            className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
             placeholder="短视频投放"
           />
         </label>
@@ -1739,14 +1734,14 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
         <textarea
           name="note"
           rows={3}
-          className="mt-2 w-full resize-y rounded-md border border-slate-200 bg-white px-3 py-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+          className="mt-2 w-full resize-y ui-panel border border-slate-200 bg-white px-3 py-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           placeholder="记录链接来源、投放人群、素材版本或活动周期"
         />
       </label>
 
       <button
         type="submit"
-        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+        className="action-btn primary block"
       >
         <ExternalLink className="h-4 w-4" aria-hidden="true" />
         保存链接
@@ -1759,7 +1754,7 @@ function PromotionLinkCreateForm({ canEdit, productId }: { canEdit: boolean; pro
 function AssetsSyncAlert({ status }: { status?: string }) {
   if (status === "synced") {
     return (
-      <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+      <div className="mb-4 ui-panel border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
         已同步历史素材到独立资产表。
       </div>
     );
@@ -1767,7 +1762,7 @@ function AssetsSyncAlert({ status }: { status?: string }) {
 
   if (status === "sync_failed") {
     return (
-      <div className="mb-4 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+      <div className="mb-4 ui-panel border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
         历史素材同步失败，请稍后重试。
       </div>
     );
@@ -1791,20 +1786,20 @@ function AssetAttributionPanel({
   }
 
   return (
-    <div className="mb-5 rounded-md border border-slate-200 bg-slate-50 p-4">
+    <div className="mb-5 ui-panel border border-slate-200 bg-slate-50 p-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">素材效果归因</h2>
           <p className="mt-1 text-xs text-slate-500">按经营数据中关联的生成素材汇总点击、成交、CTR 和 ROI</p>
         </div>
-        <span className="w-fit rounded-md bg-white px-2.5 py-1 text-xs text-slate-600">
+        <span className="w-fit ui-panel bg-white px-2.5 py-1 text-xs text-slate-600">
           {rows.filter((row) => row.recordCount > 0).length} 个有数据
         </span>
       </div>
 
       <div className="mt-4 grid gap-3">
         {rows.slice(0, 5).map((row) => (
-          <div key={row.asset.id} className="rounded-md border border-slate-200 bg-white px-3 py-3">
+          <div key={row.asset.id} className="ui-panel border border-slate-200 bg-white px-3 py-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold text-slate-950">{row.asset.title || "生成素材"}</p>
@@ -1812,7 +1807,7 @@ function AssetAttributionPanel({
                   {row.asset.asset_type === "video" ? "视频" : "图片"} · {row.asset.model || "model"}
                 </p>
               </div>
-              <span className="w-fit rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">
+              <span className="w-fit ui-panel bg-slate-100 px-2 py-1 text-xs text-slate-600">
                 {row.recordCount} 条数据
               </span>
             </div>
@@ -1847,7 +1842,7 @@ function AssetScaleRecommendationPanel({
   const action = assetScaleAction(recommendation);
 
   return (
-    <div className="mb-5 rounded-md border border-amber-100 bg-amber-50 p-4">
+    <div className="mb-5 ui-panel border border-amber-100 bg-amber-50 p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-xs font-medium text-amber-700">素材放量建议</p>
@@ -1856,13 +1851,13 @@ function AssetScaleRecommendationPanel({
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-700">{action}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-700">
+            <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-700">
               CTR {formatNumberPercent(recommendation.ctr)}
             </span>
-            <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-700">
+            <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-700">
               ROI {formatNumberDecimal(recommendation.roi)}
             </span>
-            <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-700">
+            <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-700">
               {recommendation.recordCount} 条数据
             </span>
           </div>
@@ -1871,7 +1866,7 @@ function AssetScaleRecommendationPanel({
           href={absoluteMediaUrl(recommendation.asset.url)}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-9 w-fit shrink-0 items-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+          className="action-btn primary"
         >
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           查看素材
@@ -1885,7 +1880,7 @@ function AssetScaleRecommendationPanel({
 function PromotionLinkAlert({ status }: { status?: string }) {
   if (status === "generated") {
     return (
-      <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+      <div className="mb-4 ui-panel border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
         已生成推荐链接。
       </div>
     );
@@ -1893,7 +1888,7 @@ function PromotionLinkAlert({ status }: { status?: string }) {
 
   if (status === "created") {
     return (
-      <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+      <div className="mb-4 ui-panel border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
         已保存链接。
       </div>
     );
@@ -1901,7 +1896,7 @@ function PromotionLinkAlert({ status }: { status?: string }) {
 
   if (status === "failed") {
     return (
-      <div className="mb-4 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+      <div className="mb-4 ui-panel border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
         链接保存失败，请检查 URL 和字段格式。
       </div>
     );
@@ -1915,29 +1910,29 @@ function PromotionLinkCard({ link }: { link: PromotionLink }) {
   const shortUrl = shortPromotionLinkUrl(link.short_code);
 
   return (
-    <div className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3">
+    <div className="ui-panel border border-slate-200 bg-slate-50 px-4 py-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold text-slate-950">{link.label}</h3>
-            <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+            <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-600">
               {promotionLinkTypeLabel(link.link_type)}
             </span>
-            <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs text-emerald-700">
+            <span className="ui-panel bg-emerald-50 px-2 py-1 text-xs text-emerald-800">
               {link.status === "active" ? "启用" : link.status}
             </span>
-            <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+            <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-600">
               短链点击 {formatInteger(link.click_count)}
             </span>
           </div>
           <p className="mt-2 break-all text-xs leading-5 text-slate-500">{link.url}</p>
           {shortUrl ? (
-            <p className="mt-2 break-all rounded-md bg-white px-2 py-1 text-xs leading-5 text-sky-700">
+            <p className="mt-2 break-all ui-panel bg-white px-2 py-1 text-xs leading-5 text-blue-700">
               短链：{shortUrl}
             </p>
           ) : null}
           {link.tracking_code ? (
-            <p className="mt-2 w-fit rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+            <p className="mt-2 w-fit ui-panel bg-white px-2 py-1 text-xs text-slate-600">
               tracking_code: {link.tracking_code}
             </p>
           ) : null}
@@ -1949,7 +1944,7 @@ function PromotionLinkCard({ link }: { link: PromotionLink }) {
               href={shortUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-8 w-fit items-center gap-1.5 rounded-md bg-slate-950 px-3 text-xs font-medium text-white hover:bg-slate-800"
+              className="action-btn compact primary"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               打开短链
@@ -1959,7 +1954,7 @@ function PromotionLinkCard({ link }: { link: PromotionLink }) {
             href={link.tracking_url || link.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-8 w-fit items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex h-8 w-fit items-center gap-1.5 ui-panel border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             打开原链
@@ -1967,7 +1962,7 @@ function PromotionLinkCard({ link }: { link: PromotionLink }) {
         </div>
       </div>
       {link.scenario ? (
-        <p className="mt-2 w-fit rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+        <p className="mt-2 w-fit ui-panel bg-white px-2 py-1 text-xs text-slate-600">
           {link.scenario}
         </p>
       ) : null}
@@ -1990,26 +1985,26 @@ function PromotionLinkAttributionPanel({
   }
 
   return (
-    <div className="mb-5 rounded-md border border-slate-200 bg-slate-50 p-4">
+    <div className="mb-5 ui-panel border border-slate-200 bg-slate-50 p-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">链接效果归因</h2>
           <p className="mt-1 text-xs text-slate-500">按经营数据中关联的推荐链接汇总点击、成交、花费和 ROI</p>
         </div>
-        <span className="w-fit rounded-md bg-white px-2.5 py-1 text-xs text-slate-600">
+        <span className="w-fit ui-panel bg-white px-2.5 py-1 text-xs text-slate-600">
           {rows.filter((row) => row.recordCount > 0).length} 个有数据
         </span>
       </div>
 
       <div className="mt-4 grid gap-3">
         {rows.slice(0, 5).map((row) => (
-          <div key={row.link.id} className="rounded-md border border-slate-200 bg-white px-3 py-3">
+          <div key={row.link.id} className="ui-panel border border-slate-200 bg-white px-3 py-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold text-slate-950">{row.link.label}</p>
                 <p className="mt-1 text-xs text-slate-500">{row.link.scenario || promotionLinkTypeLabel(row.link.link_type)}</p>
               </div>
-              <span className="w-fit rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">
+              <span className="w-fit ui-panel bg-slate-100 px-2 py-1 text-xs text-slate-600">
                 {row.recordCount} 条数据
               </span>
             </div>
@@ -2033,7 +2028,7 @@ function AdWorkflowPanel({ product }: { product: ProductDetail }) {
   const nextStep = steps.find((step) => !step.done) ?? steps[steps.length - 1];
 
   return (
-    <div className="mb-5 rounded-md border border-slate-200 bg-slate-50 p-4">
+    <div className="mb-5 ui-panel border border-slate-200 bg-slate-50 p-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">投放工作流</h2>
@@ -2043,7 +2038,7 @@ function AdWorkflowPanel({ product }: { product: ProductDetail }) {
         </div>
         <Link
           href={nextStep.href}
-          className="inline-flex h-9 w-fit items-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+          className="action-btn primary"
         >
           {nextStep.done ? "查看复盘" : "继续处理"}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2055,14 +2050,14 @@ function AdWorkflowPanel({ product }: { product: ProductDetail }) {
           <Link
             key={step.title}
             href={step.href}
-            className={`rounded-md border px-3 py-3 transition ${
+            className={`ui-panel border px-3 py-3 transition ${
               step.done ? "border-emerald-100 bg-emerald-50" : "border-slate-200 bg-white hover:bg-slate-50"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm font-medium text-slate-950">{step.title}</p>
               {step.done ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-800" aria-hidden="true" />
               ) : (
                 <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
               )}
@@ -2134,10 +2129,10 @@ function AdLinkRecommendationPanel({
   }
 
   return (
-    <div className="mb-5 rounded-md border border-emerald-100 bg-emerald-50 p-4">
+    <div className="mb-5 ui-panel border border-emerald-100 bg-emerald-50 p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-medium text-emerald-700">推荐投放链接</p>
+          <p className="text-xs font-medium text-emerald-800">推荐投放链接</p>
           <h2 className="mt-1 text-sm font-semibold text-slate-950">{bestLink.link.label}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-700">
             已关联 {bestLink.recordCount} 条经营数据，ROI {formatNumberDecimal(bestLink.roi)}，
@@ -2148,7 +2143,7 @@ function AdLinkRecommendationPanel({
           href={bestLink.link.url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-9 w-fit shrink-0 items-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+          className="action-btn primary"
         >
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           打开链接
@@ -2173,10 +2168,10 @@ function AdAssetRecommendationPanel({
   }
 
   return (
-    <div className="mb-5 rounded-md border border-sky-100 bg-sky-50 p-4">
+    <div className="mb-5 ui-panel border border-sky-100 bg-sky-50 p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-medium text-sky-700">推荐投放素材</p>
+          <p className="text-xs font-medium text-blue-700">推荐投放素材</p>
           <h2 className="mt-1 text-sm font-semibold text-slate-950">
             {recommendation.asset.title || "生成素材"}
           </h2>
@@ -2189,7 +2184,7 @@ function AdAssetRecommendationPanel({
           href={absoluteMediaUrl(recommendation.asset.url)}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-9 w-fit shrink-0 items-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+          className="action-btn primary"
         >
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           打开素材
@@ -2216,7 +2211,7 @@ function AdExperimentDashboardPanel({
   const rows = dashboard.rows.slice(0, 6);
 
   return (
-    <div className="mb-5 rounded-md border border-slate-200 bg-white p-4">
+    <div className="mb-5 ui-panel border border-slate-200 bg-white p-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">实验看板</h2>
@@ -2224,7 +2219,7 @@ function AdExperimentDashboardPanel({
             按投放实验汇总回填数据，快速判断继续、暂停、复制或放量
           </p>
         </div>
-        <span className="w-fit rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
+        <span className="w-fit ui-panel bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
           {dashboard.measured_experiments}/{dashboard.total_experiments} 已回填
         </span>
       </div>
@@ -2237,8 +2232,8 @@ function AdExperimentDashboardPanel({
       </div>
 
       {dashboard.best_experiment ? (
-        <div className="mt-4 rounded-md border border-emerald-100 bg-emerald-50 px-3 py-3">
-          <p className="text-xs font-medium text-emerald-700">当前优胜实验</p>
+        <div className="mt-4 ui-panel border border-emerald-100 bg-emerald-50 px-3 py-3">
+          <p className="text-xs font-medium text-emerald-800">当前优胜实验</p>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="text-sm font-semibold text-slate-950">
@@ -2250,7 +2245,7 @@ function AdExperimentDashboardPanel({
                 {dashboard.best_experiment.decision_reason}
               </p>
             </div>
-            <span className="w-fit shrink-0 rounded-md bg-white px-2.5 py-1 text-xs font-medium text-emerald-700">
+            <span className="w-fit shrink-0 ui-panel bg-white px-2.5 py-1 text-xs font-medium text-emerald-800">
               {adExperimentDecisionLabel(dashboard.best_experiment.decision)}
             </span>
           </div>
@@ -2259,15 +2254,15 @@ function AdExperimentDashboardPanel({
 
       <div className="mt-4 grid gap-3">
         {rows.map((row) => (
-          <div key={row.ad_experiment_id} className="rounded-md border border-slate-200 bg-slate-50 px-3 py-3">
+          <div key={row.ad_experiment_id} className="ui-panel border border-slate-200 bg-slate-50 px-3 py-3">
             <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-sm font-semibold text-slate-950">{row.name}</h3>
-                  <span className="rounded-md bg-white px-2 py-1 text-xs text-slate-600">
+                  <span className="ui-panel bg-white px-2 py-1 text-xs text-slate-600">
                     {adExperimentStatusLabel(row.status)}
                   </span>
-                  <span className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">
+                  <span className="ui-panel bg-slate-100 px-2 py-1 text-xs text-slate-600">
                     {formatDateRange(row.period_start, row.period_end)}
                   </span>
                 </div>
@@ -2277,10 +2272,10 @@ function AdExperimentDashboardPanel({
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700">
+                <span className="ui-panel bg-white px-2.5 py-1 text-xs font-medium text-slate-700">
                   日预算 {formatMoney(row.daily_budget)}
                 </span>
-                <span className="rounded-md bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
+                <span className="ui-panel bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
                   {adExperimentDecisionLabel(row.decision)}
                 </span>
               </div>
@@ -2319,19 +2314,19 @@ function AdExperimentPanel({
   canEdit: boolean;
 }) {
   return (
-    <div className="mb-5 rounded-md border border-slate-200 bg-slate-50 p-4">
+    <div className="mb-5 ui-panel border border-slate-200 bg-slate-50 p-4">
       {status === "generated" ? (
-        <div className="mb-3 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <div className="mb-3 ui-panel border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           已生成投放实验计划，实际投放前仍需人工确认。
         </div>
       ) : null}
       {status === "failed" ? (
-        <div className="mb-3 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+        <div className="mb-3 ui-panel border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
           实验计划生成失败，请先确认素材、链接和经营数据是否已保存。
         </div>
       ) : null}
       {status === "updated" ? (
-        <div className="mb-3 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <div className="mb-3 ui-panel border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           实验状态已更新。
         </div>
       ) : null}
@@ -2347,7 +2342,7 @@ function AdExperimentPanel({
           <form action={`/products/${productId}/ad-experiments/generate`} method="post">
           <button
             type="submit"
-            className="inline-flex h-9 w-fit items-center justify-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white transition hover:bg-slate-800"
+            className="action-btn generate"
           >
             <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
             生成实验
@@ -2357,24 +2352,24 @@ function AdExperimentPanel({
       </div>
 
       {experiments.length === 0 ? (
-        <div className="mt-4 rounded-md border border-dashed border-slate-300 bg-white px-4 py-8 text-center text-sm text-slate-500">
+        <div className="mt-4 ui-panel border border-dashed border-slate-300 bg-white px-4 py-8 text-center text-sm text-slate-500">
           还没有实验计划。可以先用现有素材和链接生成第一条小预算测试单。
         </div>
       ) : (
         <div className="mt-4 grid gap-3">
           {experiments.map((experiment) => (
-            <div key={experiment.id} className="rounded-md border border-slate-200 bg-white px-4 py-3">
+            <div key={experiment.id} className="ui-panel border border-slate-200 bg-white px-4 py-3">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-sm font-semibold text-slate-950">{experiment.name}</h3>
-                    <span className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">
+                    <span className="ui-panel bg-slate-100 px-2 py-1 text-xs text-slate-600">
                       {adExperimentStatusLabel(experiment.status)}
                     </span>
                   </div>
                   <p className="mt-2 text-sm leading-6 text-slate-700">{experiment.objective}</p>
                 </div>
-                <span className="w-fit shrink-0 rounded-md bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
+                <span className="w-fit shrink-0 ui-panel bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
                   日预算 {formatMoney(experiment.daily_budget)}
                 </span>
               </div>
@@ -2387,7 +2382,7 @@ function AdExperimentPanel({
               </div>
 
               {experiment.hypothesis ? (
-                <p className="mt-3 rounded-md bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-600">
+                <p className="mt-3 ui-panel bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-600">
                   {experiment.hypothesis}
                 </p>
               ) : null}
@@ -2437,7 +2432,7 @@ function AdExperimentStatusActions({
           <input type="hidden" name="status" value={item.status} />
           <button
             type="submit"
-            className="h-8 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="action-btn secondary compact"
           >
             {item.label}
           </button>
@@ -2503,7 +2498,7 @@ function CompetitorImportAlert({
 }) {
   if (importStatus === "queued") {
     return (
-      <div className="mb-4 rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-700">
+      <div className="mb-4 ui-panel border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-blue-700">
         已创建竞品链接解析任务，可在任务中心查看后续处理结果。
       </div>
     );
@@ -2511,7 +2506,7 @@ function CompetitorImportAlert({
 
   if (importStatus === "success") {
     return (
-      <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+      <div className="mb-4 ui-panel border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
         已解析链接并添加为竞品。
       </div>
     );
@@ -2519,7 +2514,7 @@ function CompetitorImportAlert({
 
   if (importStatus === "failed") {
     return (
-      <div className="mb-4 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+      <div className="mb-4 ui-panel border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
         竞品链接解析失败。可换一个公开商品页，或先用手动表单录入关键字段。
       </div>
     );
@@ -2527,7 +2522,7 @@ function CompetitorImportAlert({
 
   if (competitorStatus === "failed") {
     return (
-      <div className="mb-4 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+      <div className="mb-4 ui-panel border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
         竞品保存失败，请检查名称、链接和价格格式。
       </div>
     );
@@ -2555,13 +2550,13 @@ function CompetitorInsightsPanel({ insights }: { insights: CompetitorInsights })
   }
 
   return (
-    <div className="mb-5 rounded-md border border-slate-200 bg-slate-50 p-4">
+    <div className="mb-5 ui-panel border border-slate-200 bg-slate-50 p-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">竞品洞察</h2>
           <p className="mt-1 text-xs text-slate-500">基于当前竞品记录汇总价格带、卖点频次和数据完整度</p>
         </div>
-        <span className="w-fit rounded-md bg-white px-2.5 py-1 text-xs text-slate-600">
+        <span className="w-fit ui-panel bg-white px-2.5 py-1 text-xs text-slate-600">
           完整度 {insights.completeness}%
         </span>
       </div>
@@ -2586,12 +2581,12 @@ function CompetitorInsightsPanel({ insights }: { insights: CompetitorInsights })
       <div className="mt-4 flex flex-wrap gap-2">
         {insights.topSellingPoints.length > 0 ? (
           insights.topSellingPoints.map((point) => (
-            <span key={point.name} className="rounded-md bg-white px-2.5 py-1 text-xs text-slate-700">
+            <span key={point.name} className="ui-panel bg-white px-2.5 py-1 text-xs text-slate-700">
               {point.name} × {point.count}
             </span>
           ))
         ) : (
-          <span className="rounded-md bg-white px-2.5 py-1 text-xs text-slate-500">
+          <span className="ui-panel bg-white px-2.5 py-1 text-xs text-slate-500">
             待补充竞品卖点
           </span>
         )}
@@ -2619,18 +2614,18 @@ function CompetitorMonitorPanel({
   }
 
   return (
-    <div className="mt-5 rounded-md border border-slate-200 bg-slate-50 p-4">
+    <div className="mt-5 ui-panel border border-slate-200 bg-slate-50 p-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">竞品监控</h2>
           <p className="mt-1 text-xs text-slate-500">保存监控频率和快照，检查时只解析已录入的公开链接</p>
         </div>
-        <span className="w-fit rounded-md bg-white px-2.5 py-1 text-xs text-slate-600">
+        <span className="w-fit ui-panel bg-white px-2.5 py-1 text-xs text-slate-600">
           已启用 {monitors.filter((monitor) => monitor.status === "active").length} 个
         </span>
       </div>
 
-      <div className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-white">
+      <div className="mt-4 divide-y divide-slate-200 overflow-hidden ui-panel border border-slate-200 bg-white">
         {competitors.map((competitor) => {
           const monitor = monitorByCompetitor.get(competitor.id);
           const latestSnapshot = monitor?.snapshots?.[0];
@@ -2649,10 +2644,10 @@ function CompetitorMonitorPanel({
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {latestSnapshot?.error ? (
-                  <span className="rounded-md bg-rose-50 px-2 py-1 text-xs text-rose-700">{latestSnapshot.error}</span>
+                  <span className="ui-panel bg-rose-50 px-2 py-1 text-xs text-rose-700">{latestSnapshot.error}</span>
                 ) : (
                   (latestSnapshot?.changes ?? ["暂无快照"]).slice(0, 3).map((change) => (
-                    <span key={change} className="rounded-md bg-sky-50 px-2 py-1 text-xs text-sky-700">
+                    <span key={change} className="ui-panel bg-sky-50 px-2 py-1 text-xs text-blue-700">
                       {change}
                     </span>
                   ))
@@ -2663,7 +2658,7 @@ function CompetitorMonitorPanel({
                   <form action={`/products/${productId}/competitor-monitors/${monitor.id}/run`} method="post">
                     <button
                       type="submit"
-                      className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white transition hover:bg-slate-800"
+                      className="action-btn primary"
                     >
                       <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                       检查
@@ -2675,7 +2670,7 @@ function CompetitorMonitorPanel({
                     <button
                       type="submit"
                       disabled={!competitor.url}
-                      className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-white px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+                      className="action-btn secondary"
                     >
                       启用
                     </button>
@@ -2693,7 +2688,7 @@ function CompetitorMonitorPanel({
 /** 渲染 InsightMetric 组件，集中展示洞察指标所需的数据、状态和操作入口。 */
 function InsightMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md border border-slate-200 bg-white px-3 py-2">
+    <div className="ui-panel border border-slate-200 bg-white px-3 py-2">
       <p className="text-xs text-slate-500">{label}</p>
       <p className="mt-1 text-sm font-semibold text-slate-950">{value}</p>
     </div>
@@ -2712,7 +2707,7 @@ function PerformanceImportAlert({
 }) {
   if (importStatus === "success") {
     return (
-      <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+      <div className="mb-4 ui-panel border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
         已导入 {count ?? "多"} 条经营数据。
       </div>
     );
@@ -2720,7 +2715,7 @@ function PerformanceImportAlert({
 
   if (importStatus === "empty") {
     return (
-      <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700">
+      <div className="mb-4 ui-panel border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700">
         CSV 中没有可导入的数据，请检查日期列和表头。
       </div>
     );
@@ -2728,7 +2723,7 @@ function PerformanceImportAlert({
 
   if (importStatus === "failed" || performanceStatus === "failed") {
     return (
-      <div className="mb-4 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+      <div className="mb-4 ui-panel border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
         数据保存失败，请检查日期、数字格式和素材 ID 是否属于当前商品。
       </div>
     );
@@ -2767,7 +2762,7 @@ function PerformanceSummaryCards({ summary }: { summary: PerformanceSummary }) {
   return (
     <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((item) => (
-        <div key={item.label} className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3">
+        <div key={item.label} className="ui-panel border border-slate-200 bg-slate-50 px-4 py-3">
           <p className="text-xs text-slate-500">{item.label}</p>
           <p className="mt-1 text-lg font-semibold text-slate-950">{item.value}</p>
         </div>
@@ -2790,13 +2785,13 @@ function PerformanceTrendPanel({ records }: { records: PerformanceRecord[] }) {
   const maxRoi = Math.max(...roiValues, 1);
 
   return (
-    <div className="mb-5 rounded-md border border-slate-200 bg-white p-4">
+    <div className="mb-5 ui-panel border border-slate-200 bg-white p-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">经营趋势</h2>
           <p className="mt-1 text-xs text-slate-500">查看最近 {trendRecords.length} 条数据的 CTR、转化率和 ROI 变化</p>
         </div>
-        <span className="w-fit rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
+        <span className="w-fit ui-panel bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
           最近记录
         </span>
       </div>
@@ -2808,7 +2803,7 @@ function PerformanceTrendPanel({ records }: { records: PerformanceRecord[] }) {
           const roi = numberValue(record.roi);
 
           return (
-            <div key={record.id} className="grid gap-2 rounded-md bg-slate-50 px-3 py-3">
+            <div key={record.id} className="grid gap-2 ui-panel bg-slate-50 px-3 py-3">
               <div className="flex items-center justify-between gap-3 text-xs">
                 <span className="font-medium text-slate-700">
                   {record.period_start} 至 {record.period_end}
@@ -2867,8 +2862,8 @@ function StageCard({
   detail: string;
 }) {
   return (
-    <div className="rounded-md border border-slate-200 bg-white p-4">
-      <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-100 text-slate-700">
+    <div className="ui-panel border border-slate-200 bg-white p-4">
+      <div className="flex h-9 w-9 items-center justify-center ui-panel bg-slate-100 text-slate-700">
         <Icon className="h-4 w-4" aria-hidden="true" />
       </div>
       <h3 className="mt-4 text-sm font-semibold text-slate-950">{title}</h3>
@@ -2894,7 +2889,7 @@ function GenerationJobSummary({
   }
 
   return (
-    <section className="rounded-md border border-slate-200 bg-white px-4 py-3">
+    <section className="ui-panel border border-slate-200 bg-white px-4 py-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">生成任务</h2>
@@ -2904,7 +2899,7 @@ function GenerationJobSummary({
           {jobs.map((job) => (
             <div
               key={job.id}
-              className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5"
+              className="inline-flex items-center gap-2 ui-panel border border-slate-200 bg-slate-50 px-2.5 py-1.5"
             >
               <span className="text-xs text-slate-500">{job.kind === "video_asset" ? "视频" : "图片"} #{job.id}</span>
               <JobStatusBadge job={job} />
@@ -2913,7 +2908,7 @@ function GenerationJobSummary({
                   <input type="hidden" name="tab" value={activeTab} />
                   <button
                     type="submit"
-                    className="h-6 rounded-md bg-slate-950 px-2 text-xs font-medium text-white hover:bg-slate-800"
+                    className="action-btn compact primary"
                   >
                     重试
                   </button>
@@ -2923,7 +2918,7 @@ function GenerationJobSummary({
                   <input type="hidden" name="tab" value={activeTab} />
                   <button
                     type="submit"
-                    className="h-6 rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="action-btn compact secondary"
                   >
                     取消
                   </button>
@@ -2962,14 +2957,14 @@ function JobStatusBadge({ job }: { job: GenerationJob | undefined }) {
   const tone: Record<GenerationJob["status"], string> = {
     pending: "bg-slate-100 text-slate-600",
     running: "bg-amber-50 text-amber-700",
-    succeeded: "bg-emerald-50 text-emerald-700",
+    succeeded: "bg-emerald-50 text-emerald-800",
     failed: "bg-rose-50 text-rose-700",
     cancelled: "bg-slate-100 text-slate-500",
   };
 
   return (
     <span
-      className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium ${tone[job.status]}`}
+      className={`inline-flex h-8 items-center justify-center gap-1.5 ui-panel px-2.5 text-xs font-medium ${tone[job.status]}`}
     >
       {job.status === "pending" || job.status === "running" ? (
         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2989,13 +2984,13 @@ function LinkParseTaskStatusBadge({ status }: { status: string }) {
   };
   const tone: Record<string, string> = {
     pending: "bg-amber-50 text-amber-700",
-    running: "bg-sky-50 text-sky-700",
-    succeeded: "bg-emerald-50 text-emerald-700",
+    running: "bg-sky-50 text-blue-700",
+    succeeded: "bg-emerald-50 text-emerald-800",
     failed: "bg-rose-50 text-rose-700",
   };
 
   return (
-    <span className={`w-fit rounded-md px-2 py-1 text-xs font-medium ${tone[status] ?? "bg-slate-100 text-slate-600"}`}>
+    <span className={`w-fit ui-panel px-2 py-1 text-xs font-medium ${tone[status] ?? "bg-slate-100 text-slate-600"}`}>
       {statusLabels[status] ?? status}
     </span>
   );
@@ -3008,7 +3003,7 @@ function JobError({ job }: { job: GenerationJob | undefined }) {
   }
 
   return (
-    <div className="mt-3 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs leading-5 text-rose-700">
+    <div className="mt-3 ui-panel border border-rose-200 bg-rose-50 px-3 py-2 text-xs leading-5 text-rose-700">
       {job.error}
     </div>
   );
@@ -3103,8 +3098,8 @@ function PlanField({
   highlight?: boolean;
 }) {
   return (
-    <div className={`rounded-md px-3 py-2 ${highlight ? "bg-emerald-50" : "bg-slate-50"}`}>
-      <p className={`text-xs font-medium ${highlight ? "text-emerald-700" : "text-slate-500"}`}>
+    <div className={`ui-panel px-3 py-2 ${highlight ? "bg-emerald-50" : "bg-slate-50"}`}>
+      <p className={`text-xs font-medium ${highlight ? "text-emerald-800" : "text-slate-500"}`}>
         {label}
       </p>
       <p className="mt-1 text-sm leading-6 text-slate-800">{value || "-"}</p>
@@ -3254,7 +3249,7 @@ function generatedVideos(content: Record<string, unknown>): Array<{
 function assetStatusTone(status: string): string {
   const tones: Record<string, string> = {
     待评估: "bg-slate-100 text-slate-600",
-    通过: "bg-emerald-50 text-emerald-700",
+    通过: "bg-emerald-50 text-emerald-800",
     弃用: "bg-rose-50 text-rose-700",
     复测: "bg-amber-50 text-amber-700",
   };
@@ -3275,7 +3270,7 @@ function adRecommendationConfirmationLabel(status: string): string {
 function adRecommendationConfirmationTone(status: string): string {
   const tones: Record<string, string> = {
     pending: "bg-amber-100 text-amber-700",
-    confirmed: "bg-emerald-100 text-emerald-700",
+    confirmed: "bg-emerald-100 text-emerald-800",
     rejected: "bg-slate-100 text-slate-600",
   };
   return tones[status] ?? "bg-amber-100 text-amber-700";

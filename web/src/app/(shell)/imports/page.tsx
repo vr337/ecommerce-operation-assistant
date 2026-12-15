@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, FileSpreadsheet, Upload } from "lucide-react";
+import { Download, FileSpreadsheet, Upload } from "lucide-react";
 import Link from "next/link";
 
 import { PerformanceImportCenterPanel, ProductImportPanel, SkuInventoryImportPanel } from "@/components/product-import-panel";
@@ -29,25 +29,15 @@ const templates = [
 /** 渲染导入页面；在服务端加载业务数据，并把交互交给对应表单或客户端组件。 */
 export default function ImportCenterPage() {
   return (
-    <main className="min-h-screen bg-[#f7f8fb] px-5 py-6 text-slate-950 lg:px-8">
+    <main className="min-h-screen text-slate-950">
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            返回工作台
-          </Link>
-        </div>
-
-        <header className="rounded-md border border-slate-200 bg-white p-5">
+        <header className="ui-panel border border-slate-200 bg-white p-5">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-slate-950 text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center ui-panel bg-blue-900 text-white">
               <Upload className="h-6 w-6" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-medium text-cyan-700">Data Import</p>
+              <p className="font-mono text-sm font-medium tracking-widest text-blue-700">DATA IMPORT</p>
               <h1 className="mt-1 text-2xl font-semibold tracking-normal text-slate-950">导入中心</h1>
               <p className="mt-2 text-sm text-slate-500">
                 汇总商品、SKU 库存、经营数据和平台字段映射模板，后续承接导入预览和错误行提示。
@@ -56,27 +46,21 @@ export default function ImportCenterPage() {
           </div>
         </header>
 
-        <section className="grid gap-4 lg:grid-cols-2">
+        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {templates.map((template) => (
-            <div key={template.href} className="rounded-md border border-slate-200 bg-white p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-cyan-50 text-cyan-700">
-                    <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h2 className="text-base font-semibold text-slate-950">{template.title}</h2>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">{template.description}</p>
-                  </div>
-                </div>
-                <Link
-                  href={template.href}
-                  className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  下载
-                </Link>
+            <div key={template.href} className="ui-panel flex flex-col border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-300">
+              <div className="flex h-10 w-10 items-center justify-center ui-panel bg-blue-100 text-blue-800">
+                <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
               </div>
+              <h2 className="mt-4 text-base font-semibold text-slate-950">{template.title}</h2>
+              <p className="mt-2 flex-1 text-sm leading-6 text-slate-500">{template.description}</p>
+              <Link
+                href={template.href}
+                className="mt-4 inline-flex h-11 items-center justify-center gap-2 ui-panel border border-slate-200 bg-white px-4 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                下载
+              </Link>
             </div>
           ))}
         </section>
@@ -85,7 +69,7 @@ export default function ImportCenterPage() {
         <SkuInventoryImportPanel />
         <PerformanceImportCenterPanel />
 
-        <section className="rounded-md border border-slate-200 bg-white p-5">
+        <section className="ui-panel border border-slate-200 bg-white p-5">
           <h2 className="text-lg font-semibold text-slate-950">已接入能力</h2>
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             <StatusCard title="经营数据 CSV" status="已支持预览" />
@@ -101,7 +85,7 @@ export default function ImportCenterPage() {
 /** 渲染 StatusCard 组件，集中展示状态卡片所需的数据、状态和操作入口。 */
 function StatusCard({ title, status }: { title: string; status: string }) {
   return (
-    <div className="rounded-md border border-slate-200 bg-slate-50 p-4">
+    <div className="ui-panel border border-slate-200 bg-slate-50 p-4">
       <p className="text-sm font-semibold text-slate-950">{title}</p>
       <p className="mt-2 text-sm text-slate-500">{status}</p>
     </div>

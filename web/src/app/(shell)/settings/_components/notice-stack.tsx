@@ -50,7 +50,7 @@ export function NoticeStack({
           ref={errorRef}
           role="alert"
           tabIndex={-1}
-          className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 focus:outline-none"
+          className="ui-panel border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 focus:outline-none"
         >
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function NoticeStack({
       ) : null}
 
       {messages.length > 0 ? (
-        <div className="flex items-start gap-3 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+        <div className="flex items-start gap-3 ui-panel border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{messages.join(" ")}</span>
         </div>

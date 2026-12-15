@@ -25,7 +25,7 @@ export function CompetitorCreateForm({ canEdit = true, productId }: CompetitorCr
   return (
     <form action={`/products/${productId}/competitors/create`} method="post" className="space-y-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-md bg-sky-600 text-white">
+        <div className="flex h-9 w-9 items-center justify-center ui-panel bg-sky-600 text-white">
           <LinkIcon className="h-4 w-4" aria-hidden="true" />
         </div>
         <div>
@@ -39,7 +39,7 @@ export function CompetitorCreateForm({ canEdit = true, productId }: CompetitorCr
         <input
           name="name"
           required
-          className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+          className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           placeholder="例如：同类爆款饼干"
         />
       </label>
@@ -50,7 +50,7 @@ export function CompetitorCreateForm({ canEdit = true, productId }: CompetitorCr
           <select
             name="platform"
             defaultValue="douyin"
-            className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+            className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           >
             {platforms.map((platform) => (
               <option key={platform.value} value={platform.value}>
@@ -64,7 +64,7 @@ export function CompetitorCreateForm({ canEdit = true, productId }: CompetitorCr
           <span className="text-sm font-medium text-slate-700">售价</span>
           <input
             name="price"
-            className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+            className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
             placeholder="39.90"
             inputMode="decimal"
           />
@@ -76,7 +76,7 @@ export function CompetitorCreateForm({ canEdit = true, productId }: CompetitorCr
         <input
           name="url"
           type="url"
-          className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+          className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           placeholder="https://..."
         />
       </label>
@@ -85,7 +85,7 @@ export function CompetitorCreateForm({ canEdit = true, productId }: CompetitorCr
         <span className="text-sm font-medium text-slate-700">标题/销量提示</span>
         <input
           name="title"
-          className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+          className="mt-2 h-10 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           placeholder="可粘贴商品标题或销量提示"
         />
       </label>
@@ -94,14 +94,14 @@ export function CompetitorCreateForm({ canEdit = true, productId }: CompetitorCr
         <span className="text-sm font-medium text-slate-700">卖点关键词</span>
         <textarea
           name="selling_points"
-          className="mt-2 min-h-20 w-full resize-y rounded-md border border-slate-200 bg-white px-3 py-3 text-sm text-slate-950 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+          className="mt-2 min-h-20 w-full resize-y ui-panel border border-slate-200 bg-white px-3 py-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
           placeholder="用逗号或换行分隔，例如：低价、大规格、买一送一"
         />
       </label>
 
       <button
         type="submit"
-        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+        className="inline-flex h-10 w-full items-center justify-center gap-2 ui-panel bg-blue-900 px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
       >
         <Plus className="h-4 w-4" aria-hidden="true" />
         添加竞品
@@ -115,7 +115,7 @@ function ReadOnlyFormNote({ title }: { title: string }) {
   return (
     <div>
       <h2 className="text-base font-semibold text-slate-950">{title}</h2>
-      <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+      <p className="mt-2 ui-panel border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
         当前账号为只读权限，不能新增或导入数据。
       </p>
     </div>
