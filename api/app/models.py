@@ -636,7 +636,7 @@ class ModelProviderSetting(TimestampMixin, Base):
     model: Mapped[str | None] = mapped_column(String(120))
     size: Mapped[str | None] = mapped_column(String(50))
     duration: Mapped[int | None]
-    workspace_id: Mapped[str | None] = mapped_column(String(120))
+    workspace_id: Mapped[int | None] = mapped_column(String(120))
     poll_interval_seconds: Mapped[int | None]
     poll_max_attempts: Mapped[int | None]
 
@@ -781,7 +781,7 @@ class PerformanceRecord(TimestampMixin, Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), nullable=False, index=True)
     creative_plan_id: Mapped[int | None] = mapped_column(ForeignKey("creative_plans.id"))
-    ad_experiment_id: Mapped[int | None] = mapped_column(ForeignKey("ad_experiments.id"))
+    ad_experiment_id: Mapped[int | None] = mapped_column(ForeignKey("ad_experiments.py.id"))
     promotion_link_id: Mapped[int | None] = mapped_column(ForeignKey("promotion_links.id"))
     generated_asset_id: Mapped[int | None] = mapped_column(ForeignKey("generated_assets.id"))
     period_start: Mapped[date] = mapped_column(Date, nullable=False)
@@ -836,7 +836,7 @@ class AdRecommendation(TimestampMixin, Base):
 
 
 class AdExperiment(TimestampMixin, Base):
-    __tablename__ = "ad_experiments"
+    __tablename__ = "ad_experiments.py"
 
     # 投放实验是计划和数据回填容器，status 表示运营人工维护的实验阶段。
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
@@ -852,9 +852,9 @@ class AdExperiment(TimestampMixin, Base):
     hypothesis: Mapped[str | None] = mapped_column(Text)
     note: Mapped[str | None] = mapped_column(Text)
 
-    product: Mapped[Product] = relationship(back_populates="ad_experiments")
-    generated_asset: Mapped["GeneratedAsset | None"] = relationship(back_populates="ad_experiments")
-    promotion_link: Mapped["PromotionLink | None"] = relationship(back_populates="ad_experiments")
+    product: Mapped[Product] = relationship(back_populates="ad_experiments.py")
+    generated_asset: Mapped["GeneratedAsset | None"] = relationship(back_populates="ad_experiments.py")
+    promotion_link: Mapped["PromotionLink | None"] = relationship(back_populates="ad_experiments.py")
     performance_records: Mapped[list[PerformanceRecord]] = relationship(
         back_populates="ad_experiment",
     )

@@ -30,7 +30,7 @@ from app.models import (
     PublicLinkParseTask,
     ReviewReport,
     Store,
-    User,
+    User, CreativePlanType,
 )
 from app.schemas import (
     AdExperimentCreate,
@@ -75,6 +75,7 @@ from app.schemas import (
 )
 from app.services.ad_experiment_stats import build_ad_experiment_dashboard
 from app.services.competitor_monitoring import next_check_time, run_competitor_monitor
+from app.services.creative_plans import generate_main_image_plans, generate_video_script_plans
 from app.services.generated_assets import sync_generated_assets_from_creative_plans
 from app.services.inventory import (
     InventoryAdjustmentError,
@@ -91,8 +92,10 @@ from app.services.public_link_parse_tasks import (
     enqueue_competitor_import_task,
     run_public_link_parse_task,
 )
-from app.services.review import enrich_performance_metrics
-
+from app.services.diagnosis import generate_product_diagnosis as build_product_diagnosis
+from app.services.review import enrich_performance_metrics, generate_review as build_review_report
+from app.services.ad_recommendations import generate_ad_recommendation as build_ad_recommendation
+from app.services.ad_experiments import build_ad_experiment_payload
 router = APIRouter(prefix="/products", tags=["products"])
 
 SessionDep = Annotated[Session, Depends(get_db)]
@@ -832,8 +835,39 @@ def generate_main_image_creative_plans(
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> list[CreativePlan]:
-    raise HTTPException(status_code=501, detail="本阶段尚未接入，请完成后续大模型或 Agent 章节。")
+    """处理生成主图创意方案接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    # 先完成认证、Workspace 与资源归属校验，再进入会产生副作用的服务调用。
+    get_product_or_404(db, product_id)
+    statement = (
+        select(Product)
+        .where(Product.id == product_id)
+        .options(
+            selectinload(Product.competitors),
+            selectinload(Product.diagnoses),
+        )
+    )
+    product = db.scalars(statement).first()
+    if product is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
 
+    latest_diagnosis = product.diagnoses[0] if product.diagnoses else None
+    plan_payloads = generate_main_image_plans(product, latest_diagnosis)
+    creative_plans = [
+        CreativePlan(
+            product_id=product_id,
+            type=CreativePlanType.MAIN_IMAGE,
+            title=payload["title"],
+            content=payload,
+            rationale=payload["angle"],
+        )
+        for payload in plan_payloads
+    ]
+
+    db.add_all(creative_plans)
+    db.commit()
+    for creative_plan in creative_plans:
+        db.refresh(creative_plan)
+    return creative_plans
 
 @router.post(
     "/{product_id}/creative-plans/video-scripts/generate",
@@ -845,7 +879,39 @@ def generate_video_script_creative_plans(
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> list[CreativePlan]:
-    raise HTTPException(status_code=501, detail="本阶段尚未接入，请完成后续大模型或 Agent 章节。")
+    """处理生成视频脚本创意方案接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    # 先完成认证、Workspace 与资源归属校验，再进入会产生副作用的服务调用。
+    get_product_or_404(db, product_id)
+    statement = (
+        select(Product)
+        .where(Product.id == product_id)
+        .options(
+            selectinload(Product.competitors),
+            selectinload(Product.diagnoses),
+        )
+    )
+    product = db.scalars(statement).first()
+    if product is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
+
+    latest_diagnosis = product.diagnoses[0] if product.diagnoses else None
+    plan_payloads = generate_video_script_plans(product, latest_diagnosis)
+    creative_plans = [
+        CreativePlan(
+            product_id=product_id,
+            type=CreativePlanType.VIDEO_SCRIPT,
+            title=payload["title"],
+            content=payload,
+            rationale=payload["angle"],
+        )
+        for payload in plan_payloads
+    ]
+
+    db.add_all(creative_plans)
+    db.commit()
+    for creative_plan in creative_plans:
+        db.refresh(creative_plan)
+    return creative_plans
 
 
 @router.post(
@@ -999,12 +1065,37 @@ def make_unique_short_code(db: Session) -> str:
     response_model=AdRecommendationRead,
     status_code=status.HTTP_201_CREATED,
 )
+@router.post(
+    "/{product_id}/ad-recommendations/generate",
+    response_model=AdRecommendationRead,
+    status_code=status.HTTP_201_CREATED,
+)
 def generate_ad_recommendation(
     product_id: int,
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> AdRecommendation:
-    raise HTTPException(status_code=501, detail="本阶段尚未接入，请完成后续大模型或 Agent 章节。")
+    """处理生成投放建议接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    get_product_or_404(db, product_id)
+    product = db.scalars(
+        select(Product)
+        .where(Product.id == product_id)
+        .options(
+            selectinload(Product.creative_plans),
+            selectinload(Product.performance_records),
+            selectinload(Product.diagnoses),
+        )
+    ).first()
+    if product is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
+
+    # 这里仅生成可编辑的投放建议记录，不对接广告平台，也不自动调整预算。
+    payload = build_ad_recommendation(product)
+    recommendation = AdRecommendation(product_id=product_id, **payload)
+    db.add(recommendation)
+    db.commit()
+    db.refresh(recommendation)
+    return recommendation
 
 
 @router.patch(
@@ -1064,12 +1155,37 @@ def create_ad_experiment(
     response_model=AdExperimentRead,
     status_code=status.HTTP_201_CREATED,
 )
+@router.post(
+    "/{product_id}/ad-experiments/generate",
+    response_model=AdExperimentRead,
+    status_code=status.HTTP_201_CREATED,
+)
 def generate_ad_experiment(
     product_id: int,
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> AdExperiment:
-    raise HTTPException(status_code=501, detail="本阶段尚未接入，请完成后续大模型或 Agent 章节。")
+    """处理生成投放实验接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    get_product_or_404(db, product_id)
+    product = db.scalars(
+        select(Product)
+        .where(Product.id == product_id)
+        .options(
+            selectinload(Product.generated_assets),
+            selectinload(Product.promotion_links),
+            selectinload(Product.performance_records),
+        )
+    ).first()
+    if product is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
+
+    # 自动生成的实验保持 draft 状态，只是帮运营准备计划草稿，不会创建真实广告计划。
+    payload = build_ad_experiment_payload(product)
+    experiment = AdExperiment(product_id=product_id, **payload)
+    db.add(experiment)
+    db.commit()
+    db.refresh(experiment)
+    return experiment
 
 
 @router.patch(
@@ -1178,12 +1294,49 @@ def update_review_report(
     response_model=ReviewReportRead,
     status_code=status.HTTP_201_CREATED,
 )
+@router.post(
+    "/{product_id}/review-reports/generate",
+    response_model=ReviewReportRead,
+    status_code=status.HTTP_201_CREATED,
+)
 def generate_review_report(
     product_id: int,
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> ReviewReport:
-    raise HTTPException(status_code=501, detail="本阶段尚未接入，请完成后续大模型或 Agent 章节。")
+    """处理生成经营复盘接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    # 先完成认证、Workspace 与资源归属校验，再进入会产生副作用的服务调用。
+    get_product_or_404(db, product_id)
+    statement = (
+        select(Product)
+        .where(Product.id == product_id)
+        .options(
+            selectinload(Product.performance_records).selectinload(
+                PerformanceRecord.creative_plan
+            ),
+            selectinload(Product.performance_records).selectinload(
+                PerformanceRecord.ad_experiment
+            ),
+            selectinload(Product.performance_records).selectinload(
+                PerformanceRecord.promotion_link
+            ),
+            selectinload(Product.diagnoses),
+        )
+    )
+    product = db.scalars(statement).first()
+    if product is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
+
+    try:
+        review_payload = build_review_report(product)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    review_report = ReviewReport(product_id=product_id, **review_payload)
+    db.add(review_report)
+    db.commit()
+    db.refresh(review_report)
+    return review_report
 
 
 @router.post(
@@ -1196,7 +1349,24 @@ def generate_product_diagnosis(
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> ProductDiagnosis:
-    raise HTTPException(status_code=501, detail="本阶段尚未接入，请完成后续大模型或 Agent 章节。")
+    """处理生成商品诊断接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    # 先完成认证、Workspace 与资源归属校验，再进入会产生副作用的服务调用。
+    get_product_or_404(db, product_id)
+    statement = (
+        select(Product)
+        .where(Product.id == product_id)
+        .options(selectinload(Product.competitors))
+    )
+    product = db.scalars(statement).first()
+    if product is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
+
+    diagnosis_payload = build_product_diagnosis(product)
+    diagnosis = ProductDiagnosis(product_id=product_id, **diagnosis_payload)
+    db.add(diagnosis)
+    db.commit()
+    db.refresh(diagnosis)
+    return diagnosis
 
 
 @router.patch(

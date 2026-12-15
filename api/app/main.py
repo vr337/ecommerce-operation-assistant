@@ -3,8 +3,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api.routers import auth, health, products, promotion_links, stores, users, workspace
-from app.core.config import API_DIR, get_settings
+from app.api.routers import promotion_links, products, auth, health, stores, users, workspace, model_settings
+from app.core.config import get_settings, API_DIR
 
 settings = get_settings()
 app = FastAPI(title=settings.app_name)
@@ -17,12 +17,12 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
-for route in [auth, products, promotion_links, stores, users, workspace]:
+for route in [model_settings,auth, products, promotion_links, stores, users, workspace]:
     app.include_router(route.router, prefix="/api/v1")
 
 uploads_dir = API_DIR / "uploads"
 uploads_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
+app.mount("/upload", StaticFiles(directory=uploads_dir), name="uploads")
 
 if __name__ == '__main__':
     print("Hello from api!")

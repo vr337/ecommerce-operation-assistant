@@ -2,6 +2,8 @@ import os
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # 直接执行 scripts/bootstrap_user.py 时，Python 默认只搜索 scripts/。
 # 把 api/ 项目根目录加入搜索路径后，下面的 from app... 导入才能找到同级 app/。
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -12,6 +14,7 @@ from app.services.bootstrap import ensure_bootstrap_user
 
 
 def main() -> int:
+    load_dotenv(override=True)
     email = os.getenv("BOOTSTRAP_EMAIL", "").strip()
     password = os.getenv("BOOTSTRAP_PASSWORD", "")
     display_name = os.getenv("BOOTSTRAP_DISPLAY_NAME", "Owner").strip()
