@@ -22,10 +22,11 @@ for route in [model_settings,auth, products, promotion_links, stores, users, wor
 
 uploads_dir = API_DIR / "uploads"
 uploads_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/upload", StaticFiles(directory=uploads_dir), name="uploads")
+app.mount("/upload", StaticFiles(directory=uploads_dir), name="upload")
+app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
 
 if __name__ == '__main__':
     print("Hello from api!")
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
 
-# uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+# 启动：uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000

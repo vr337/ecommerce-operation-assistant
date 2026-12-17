@@ -2,6 +2,7 @@ import {
   ArrowRight,
   Brain,
   CheckCircle2,
+  CircleAlert,
   CircleDollarSign,
   ClipboardList,
   ExternalLink,
@@ -17,6 +18,7 @@ import { notFound } from "next/navigation";
 import { CompetitorCreateForm } from "@/components/competitor-create-form";
 import { CompetitorUrlImportForm } from "@/components/competitor-url-import-form";
 import { AgentRunPanel } from "@/components/agent-run-panel";
+import { AiActionButton } from "@/components/ai-action-button";
 import { CreativePlanStatusActions } from "@/components/creative-plan-status-actions";
 import { DiagnosisEditForm } from "@/components/diagnosis-edit-form";
 import { GenerationJobAutoRefresh } from "@/components/generation-job-auto-refresh";
@@ -73,6 +75,11 @@ type ProductDetailPageProps = {
   searchParams?: Promise<{
     assets?: string;
     experiment?: string;
+    ads?: string;
+    diagnosis?: string;
+    mainImagePlans?: string;
+    videoScripts?: string;
+    review?: string;
     competitor?: string;
     competitor_import?: string;
     monitor?: string;
@@ -181,6 +188,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         </header>
 
         <ProductTabNav productId={product.id} activeTab={activeTab} />
+        <GenerationResultAlert
+          diagnosis={resolvedSearchParams?.diagnosis}
+          mainImagePlans={resolvedSearchParams?.mainImagePlans}
+          videoScripts={resolvedSearchParams?.videoScripts}
+          review={resolvedSearchParams?.review}
+          ads={resolvedSearchParams?.ads}
+        />
         <ProductWorkflowPanel steps={workflowSteps} />
         {!canEdit ? (
           <section className="ui-panel border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -328,13 +342,10 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               </div>
               {canEdit ? (
                 <form action={`/products/${product.id}/diagnoses/generate`} method="post">
-                  <button
-                    type="submit"
-                    className="action-btn primary"
-                  >
+                  <AiActionButton className="action-btn primary" busyLabel="生成中...">
                     <Brain className="h-4 w-4" aria-hidden="true" />
                     生成诊断
-                  </button>
+                  </AiActionButton>
                 </form>
               ) : null}
             </div>
@@ -385,13 +396,10 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
             </p>
             {canEdit ? (
               <form action={`/products/${product.id}/creative-plans/main-images/generate`} method="post">
-                <button
-                  type="submit"
-                  className="action-btn generate block"
-                >
+                <AiActionButton className="action-btn generate block" busyLabel="生成中...">
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   生成主图
-                </button>
+                </AiActionButton>
               </form>
             ) : null}
           </div>
@@ -405,13 +413,10 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
             </p>
             {canEdit ? (
               <form action={`/products/${product.id}/creative-plans/video-scripts/generate`} method="post">
-                <button
-                  type="submit"
-                  className="action-btn generate block"
-                >
+                <AiActionButton className="action-btn generate block" busyLabel="生成中...">
                   <Video className="h-3.5 w-3.5" aria-hidden="true" />
                   生成脚本
-                </button>
+                </AiActionButton>
               </form>
             ) : null}
           </div>
@@ -459,13 +464,10 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
               </div>
               {canEdit ? (
                 <form action={`/products/${product.id}/review-reports/generate`} method="post">
-                <button
-                  type="submit"
-                  className="action-btn primary"
-                >
-                  <Megaphone className="h-4 w-4" aria-hidden="true" />
-                  生成复盘
-                </button>
+                  <AiActionButton className="action-btn primary" busyLabel="生成中...">
+                    <Megaphone className="h-4 w-4" aria-hidden="true" />
+                    生成复盘
+                  </AiActionButton>
                 </form>
               ) : null}
             </div>
@@ -646,13 +648,10 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
             </div>
             {canEdit ? (
               <form action={`/products/${product.id}/ad-recommendations/generate`} method="post">
-              <button
-                type="submit"
-                className="action-btn primary"
-              >
-                <Megaphone className="h-4 w-4" aria-hidden="true" />
-                生成投放建议
-              </button>
+                <AiActionButton className="action-btn primary" busyLabel="生成中...">
+                  <Megaphone className="h-4 w-4" aria-hidden="true" />
+                  生成投放建议
+                </AiActionButton>
               </form>
             ) : null}
           </div>
@@ -1155,18 +1154,27 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                   <div className="mt-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="text-xs font-medium text-slate-500">视频草稿</p>
-                      <JobStatusBadge job={latestJob(product.generation_jobs, script.id, "video_asset")} />
-                      {canEdit ? (
-                        <form action={`/products/${product.id}/creative-plans/${script.id}/videos/generate`} method="post">
-                        <button
-                          type="submit"
-                          className="action-btn generate compact"
-                        >
-                          <Video className="h-3.5 w-3.5" aria-hidden="true" />
-                          生成视频草稿
-                        </button>
-                        </form>
-                      ) : null}
+                      {(() => {
+                        const job = latestJob(product.generation_jobs, script.id, "video_asset");
+                        const busy = job?.status === "pending" || job?.status === "running";
+                        return (
+                          <>
+                            <JobStatusBadge job={job} />
+                            {canEdit ? (
+                              <form action={`/products/${product.id}/creative-plans/${script.id}/videos/generate`} method="post">
+                                <AiActionButton
+                                  className="action-btn generate compact"
+                                  busyLabel="生成中..."
+                                  busy={busy}
+                                >
+                                  <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                                  生成视频草稿
+                                </AiActionButton>
+                              </form>
+                            ) : null}
+                          </>
+                        );
+                      })()}
                     </div>
                     {generatedVideos(script.content).length > 0 ? (
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -1287,18 +1295,27 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
                   <div className="mt-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="text-xs font-medium text-slate-500">图片草稿</p>
-                      <JobStatusBadge job={latestJob(product.generation_jobs, plan.id, "main_image_asset")} />
-                      {canEdit ? (
-                        <form action={`/products/${product.id}/creative-plans/${plan.id}/images/generate`} method="post">
-                        <button
-                          type="submit"
-                          className="action-btn create compact"
-                        >
-                          <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                          生成图片草稿
-                        </button>
-                        </form>
-                      ) : null}
+                      {(() => {
+                        const job = latestJob(product.generation_jobs, plan.id, "main_image_asset");
+                        const busy = job?.status === "pending" || job?.status === "running";
+                        return (
+                          <>
+                            <JobStatusBadge job={job} />
+                            {canEdit ? (
+                              <form action={`/products/${product.id}/creative-plans/${plan.id}/images/generate`} method="post">
+                                <AiActionButton
+                                  className="action-btn create compact"
+                                  busyLabel="生成中..."
+                                  busy={busy}
+                                >
+                                  <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                                  生成图片草稿
+                                </AiActionButton>
+                              </form>
+                            ) : null}
+                          </>
+                        );
+                      })()}
                     </div>
                     {generatedImages(plan.content).length > 0 ? (
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -1769,6 +1786,44 @@ function AssetsSyncAlert({ status }: { status?: string }) {
   }
 
   return null;
+}
+
+/** 汇总生成类操作的重定向结果，避免只在页面深处零散提示。 */
+function GenerationResultAlert({
+  diagnosis,
+  mainImagePlans,
+  videoScripts,
+  review,
+  ads,
+}: {
+  diagnosis?: string;
+  mainImagePlans?: string;
+  videoScripts?: string;
+  review?: string;
+  ads?: string;
+}) {
+  const statuses = [
+    { value: diagnosis, success: "诊断已生成完成", failure: "诊断生成失败，请稍后重试" },
+    { value: mainImagePlans, success: "主图方案已生成完成", failure: "主图方案生成失败，请稍后重试" },
+    { value: videoScripts, success: "短视频脚本已生成完成", failure: "短视频脚本生成失败，请稍后重试" },
+    { value: review, success: "投放复盘已生成完成", failure: "投放复盘生成失败，请稍后重试" },
+    { value: ads, success: "投放建议已生成完成", failure: "投放建议生成失败，请稍后重试" },
+  ];
+  const failed = statuses.find((item) => item.value === "failed");
+  const completed = statuses.find((item) => item.value && item.value !== "failed");
+  const message = failed?.failure ?? completed?.success;
+
+  if (!message) return null;
+
+  return (
+    <div
+      role="status"
+      className={`gen-result ${failed ? "gen-result-failed" : "gen-result-success"}`}
+    >
+      {failed ? <CircleAlert className="h-4 w-4 shrink-0" aria-hidden="true" /> : <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />}
+      <span>{message}</span>
+    </div>
+  );
 }
 
 /** 渲染 AssetAttributionPanel 组件，集中展示素材归因面板所需的数据、状态和操作入口。 */
@@ -2340,13 +2395,10 @@ function AdExperimentPanel({
         </div>
         {canEdit ? (
           <form action={`/products/${productId}/ad-experiments/generate`} method="post">
-          <button
-            type="submit"
-            className="action-btn generate"
-          >
-            <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
-            生成实验
-          </button>
+            <AiActionButton className="action-btn generate" busyLabel="生成中...">
+              <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
+              生成实验
+            </AiActionButton>
           </form>
         ) : null}
       </div>
@@ -3281,7 +3333,9 @@ function absoluteMediaUrl(url: string): string {
   if (url.startsWith("http://") || url.startsWith("https://")) {
     return url;
   }
-  return `${process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000"}${url}`;
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
+  const normalizedUrl = url.startsWith("/uploads/generated/") ? url.replace("/uploads/generated/", "/uploads/generated_images/") : url;
+  return `${baseUrl}${normalizedUrl}`;
 }
 
 /** 短链推广链接URL，封装当前页面重复使用的转换或展示规则，并统一处理空值边界。 */

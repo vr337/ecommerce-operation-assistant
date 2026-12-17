@@ -449,6 +449,8 @@ export type ProductDetail = Product & {
   public_link_parse_tasks: PublicLinkParseTask[];
 };
 
+export type ModelTarget = "text" | "image" | "video";
+
 export type ModelSettings = {
   text: {
     base_url: string;
@@ -463,7 +465,6 @@ export type ModelSettings = {
     has_api_key: boolean;
     model: string;
     size: string;
-    workspace_id: string;
     poll_interval_seconds: number;
     poll_max_attempts: number;
   };
@@ -475,10 +476,45 @@ export type ModelSettings = {
     model: string;
     size: string;
     duration: number;
-    workspace_id: string;
     poll_interval_seconds: number;
     poll_max_attempts: number;
   };
+};
+
+export type ModelProviderField = {
+  name: string;
+  label: string;
+  value: string | number | boolean | null;
+};
+
+export type ModelProviderTemplate = {
+  value: string;
+  label: string;
+  active: boolean;
+  fields: ModelProviderField[];
+  defaults: Record<string, string | number | boolean | null>;
+};
+
+export type EffectiveModelSettings = {
+  provider: string;
+  values: Record<string, string | number | boolean | null>;
+  editable_values: Record<string, string | number | boolean | null>;
+  api_key_masked: string;
+  has_api_key: boolean;
+  missing_fields: string[];
+  missing_fields_labels: string[];
+  missing_message: string;
+  configured: boolean;
+  persisted: boolean;
+  test_supported: boolean;
+  can_test: boolean;
+};
+
+export type EffectiveModelSettingsResponse = {
+  text: EffectiveModelSettings;
+  image: EffectiveModelSettings;
+  video: EffectiveModelSettings;
+  providers: Record<"image" | "video", ModelProviderTemplate[]>;
 };
 
 export type UserRole = "owner" | "operator" | "viewer";

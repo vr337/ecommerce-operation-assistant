@@ -3,30 +3,33 @@ import {
   Bot,
   Eye,
   ExternalLink,
-  FlaskConical,
   ImageIcon,
   LockKeyhole,
-  Save,
   ShieldCheck,
   SlidersHorizontal,
   Users,
   Video,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import ProviderFields from "./_components/provider-fields";
+import ModelSettingsActions from "./_components/model-settings-actions";
 
 import { NoticeStack } from "./_components/notice-stack";
 
-import { getCurrentUser, getModelSettings, getUsers } from "@/lib/api";
+import { getCurrentUser, getEffectiveModelSettings, getUsers } from "@/lib/api";
 import { getAuthToken } from "@/lib/session";
-import type { ModelSettings, UserAccount } from "@/types";
+import type {
+  EffectiveModelSettings,
+  EffectiveModelSettingsResponse,
+  UserAccount,
+} from "@/types";
 
 type SettingsPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
 type DraftValues = Record<string, string>;
-type ModelTarget = keyof ModelSettings;
-
+type MediaTarget = "image" | "video";
 const fieldClass =
   "mt-2 h-11 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
 
@@ -38,14 +41,11 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
   const canManageUsers = Boolean(currentUser?.permissions.can_manage_users);
   // 用户列表只有具备管理权限时才请求，避免只读/普通运营账号看到成员管理数据。
   const [settings, users] = await Promise.all([
-    getModelSettings(),
+    getEffectiveModelSettings(),
     canManageUsers ? getUsers() : Promise.resolve([]),
   ]);
   const params = (await searchParams) ?? {};
   const saveStatus = scalar(params.save);
-  const testStatus = scalar(params.status);
-  const testTarget = scalar(params.test);
-  const testMessage = scalar(params.message);
   const userStatus = scalar(params.user);
   const draft = await readDraftValues(saveStatus);
 
@@ -77,29 +77,23 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
           <div className="grid w-full gap-3 sm:grid-cols-3 lg:w-[600px]">
             <StatusPill
               label="文本模型"
-              value={settings.text.model || "未配置"}
-              active={settings.text.has_api_key && Boolean(settings.text.model)}
+              value={String(settings.text.values.model ?? "") || "未配置"}
+              active={settings.text.configured}
             />
             <StatusPill
               label="图片模型"
-              value={settings.image.model || "未配置"}
-              active={settings.image.has_api_key && Boolean(settings.image.model)}
+              value={String(settings.image.values.model ?? "") || "未配置"}
+              active={settings.image.configured}
             />
             <StatusPill
               label="视频模型"
-              value={settings.video.model || "未配置"}
-              active={settings.video.has_api_key && Boolean(settings.video.model)}
+              value={String(settings.video.values.model ?? "") || "未配置"}
+              active={settings.video.configured}
             />
           </div>
         </header>
 
-        <NoticeStack
-          saveStatus={saveStatus}
-          testStatus={testStatus}
-          testTarget={testTarget}
-          testMessage={testMessage}
-          userStatus={userStatus}
-        />
+        <NoticeStack saveStatus={saveStatus} userStatus={userStatus} />
 
         <section className="flex flex-col gap-5">
           <SettingsSectionHeader
@@ -114,13 +108,13 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
             method="post"
             className="grid gap-5 xl:grid-cols-3"
           >
-            <TextModelCard settings={settings} draft={draft} disabled={!canEdit} />
-            <ImageModelCard settings={settings} draft={draft} disabled={!canEdit} />
-            <VideoModelCard settings={settings} draft={draft} disabled={!canEdit} />
+            <TextModelCard settings={settings.text} draft={draft} disabled={!canEdit} />
+            <MediaModelCard target="image" settings={settings} draft={draft} disabled={!canEdit} />
+            <MediaModelCard target="video" settings={settings} draft={draft} disabled={!canEdit} />
           </form>
 
           {canEdit ? (
-            <section className="sticky bottom-4 z-10 flex flex-col gap-3 ui-panel border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur lg:flex-row lg:items-center lg:justify-between">
+            <section className="sticky bottom-4 z-20 flex flex-col gap-3 ui-panel border border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center ui-panel bg-sky-50 text-blue-700">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
@@ -132,19 +126,12 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
                   </p>
                 </div>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row lg:flex-wrap lg:justify-end">
-                <button
-                  type="submit"
-                  form="model-settings-form"
-                  className="inline-flex h-11 items-center justify-center gap-2 ui-panel bg-blue-900 px-5 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
-                >
-                  <Save className="h-4 w-4" aria-hidden="true" />
-                  保存配置
-                </button>
-                <TestButton target="text" label="测试文本" disabled={false} />
-                <TestButton target="image" label="测试图片" disabled={false} />
-                <TestButton target="video" label="测试视频" disabled={false} />
-              </div>
+              <ModelSettingsActions
+                canTestText={settings.text.can_test}
+                canTestImage={settings.image.can_test}
+                canTestVideo={settings.video.can_test}
+                formId="model-settings-form"
+              />
             </section>
           ) : (
             <ReadOnlyNotice message="当前账号为只读权限，模型配置不可修改；保存和测试入口已隐藏。" />
@@ -207,7 +194,7 @@ function TextModelCard({
   draft,
   disabled,
 }: {
-  settings: ModelSettings;
+  settings: EffectiveModelSettings;
   draft: DraftValues;
   disabled: boolean;
 }) {
@@ -224,185 +211,79 @@ function TextModelCard({
         <TextInput
           id="text_base_url"
           label="Base URL"
-          value={draftValue(draft, settings.text.base_url, "text_base_url")}
-          placeholder="https://api.deepseek.com"
+          value={draftValue(draft, stringValue(settings.values.base_url), "text_base_url")}
+          placeholder=""
           type="url"
           required
         />
         <TextInput
           id="text_model"
           label="Model"
-          value={draftValue(draft, settings.text.model, "text_model")}
-          placeholder="deepseek-flash"
+          value={draftValue(draft, stringValue(settings.values.model), "text_model")}
+          placeholder=""
           required
         />
         <SecretInput
           id="text_api_key"
           label="API Key"
-          masked={settings.text.api_key_masked}
-          hasKey={settings.text.has_api_key}
+          masked={settings.api_key_masked}
+          hasKey={settings.has_api_key}
         />
+        {settings.missing_message ? <MissingHint message={settings.missing_message} /> : null}
       </fieldset>
     </ModelCard>
   );
 }
 
-/** 渲染图片模型配置卡片。 */
-function ImageModelCard({
+/** 渲染图片/视频模型配置卡片；字段由后端 provider 模板决定。 */
+function MediaModelCard({
+  target,
   settings,
   draft,
   disabled,
 }: {
-  settings: ModelSettings;
+  target: MediaTarget;
+  settings: EffectiveModelSettingsResponse;
   draft: DraftValues;
   disabled: boolean;
 }) {
+  const effective = settings[target];
+  const templates = settings.providers[target] ?? [];
+
   return (
     <ModelCard
-      id="image-model"
-      icon={<ImageIcon className="h-5 w-5" aria-hidden="true" />}
-      title="图片模型"
-      subtitle="用于主图方案的一键出图。"
-      tone="bg-blue-700"
+      id={`${target}-model`}
+      icon={target === "image" ? <ImageIcon className="h-5 w-5" aria-hidden="true" /> : <Video className="h-5 w-5" aria-hidden="true" />}
+      title={target === "image" ? "图片模型" : "视频模型"}
+      subtitle={target === "image" ? "用于主图方案的一键出图。" : "用于短视频脚本的一键成片。"}
+      tone={target === "image" ? "bg-blue-700" : "bg-indigo-600"}
       badge="异步任务"
     >
-      <fieldset disabled={disabled} className="space-y-4">
-        <TextInput
-          id="image_provider"
-          label="Provider"
-          value={draftValue(draft, settings.image.provider, "image_provider")}
-          placeholder="dashscope"
-          required
+      <fieldset disabled={disabled} className="ui-field-grid animate-content-enter space-y-4" key={`${target}-${effective.provider}`}>
+        <ProviderFields
+          target={target}
+          initialProvider={effective.provider}
+          templates={templates}
+          draft={draft}
         />
-        <TextInput
-          id="image_model"
-          label="Model"
-          value={draftValue(draft, settings.image.model, "image_model")}
-          placeholder="wan2.6-t2i"
-          required
-        />
-        <TextInput
-          id="image_base_url"
-          label="Base URL"
-          value={draftValue(draft, settings.image.base_url, "image_base_url")}
-          placeholder="https://dashscope.aliyuncs.com/api/v1"
-          type="url"
-          required
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextInput
-            id="image_size"
-            label="输出尺寸"
-            value={draftValue(draft, settings.image.size, "image_size")}
-            placeholder="1280*1280"
-          />
-          <TextInput
-            id="image_workspace_id"
-            label="业务空间 ID"
-            value={draftValue(draft, settings.image.workspace_id, "image_workspace_id")}
-            placeholder="可留空"
-          />
-          <NumberInput
-            id="image_poll_interval_seconds"
-            label="轮询间隔（秒）"
-            value={draftValue(draft, String(settings.image.poll_interval_seconds), "image_poll_interval_seconds")}
-          />
-          <NumberInput
-            id="image_poll_max_attempts"
-            label="最大轮询次数"
-            value={draftValue(draft, String(settings.image.poll_max_attempts), "image_poll_max_attempts")}
-          />
-        </div>
         <SecretInput
-          id="image_api_key"
+          id={`${target}_api_key`}
           label="API Key"
-          masked={settings.image.api_key_masked}
-          hasKey={settings.image.has_api_key}
+          masked={effective.api_key_masked}
+          hasKey={effective.has_api_key}
         />
+        {effective.missing_message ? <MissingHint message={effective.missing_message} /> : null}
       </fieldset>
     </ModelCard>
   );
 }
 
-/** 渲染视频模型配置卡片。 */
-function VideoModelCard({
-  settings,
-  draft,
-  disabled,
-}: {
-  settings: ModelSettings;
-  draft: DraftValues;
-  disabled: boolean;
-}) {
+/** 渲染缺失配置提示，不展示来源，只提示用户填写。 */
+function MissingHint({ message }: { message: string }) {
   return (
-    <ModelCard
-      id="video-model"
-      icon={<Video className="h-5 w-5" aria-hidden="true" />}
-      title="视频模型"
-      subtitle="用于短视频脚本的一键成片。"
-      tone="bg-indigo-600"
-      badge="异步任务"
-    >
-      <fieldset disabled={disabled} className="space-y-4">
-        <TextInput
-          id="video_provider"
-          label="Provider"
-          value={draftValue(draft, settings.video.provider, "video_provider")}
-          placeholder="dashscope"
-          required
-        />
-        <TextInput
-          id="video_model"
-          label="Model"
-          value={draftValue(draft, settings.video.model, "video_model")}
-          placeholder="wan2.6-t2v"
-          required
-        />
-        <TextInput
-          id="video_base_url"
-          label="Base URL"
-          value={draftValue(draft, settings.video.base_url, "video_base_url")}
-          placeholder="https://dashscope.aliyuncs.com/api/v1"
-          type="url"
-          required
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextInput
-            id="video_size"
-            label="输出尺寸"
-            value={draftValue(draft, settings.video.size, "video_size")}
-            placeholder="1280*720"
-          />
-          <NumberInput
-            id="video_duration"
-            label="时长（秒）"
-            value={draftValue(draft, String(settings.video.duration), "video_duration")}
-          />
-          <TextInput
-            id="video_workspace_id"
-            label="业务空间 ID"
-            value={draftValue(draft, settings.video.workspace_id, "video_workspace_id")}
-            placeholder="可留空"
-          />
-          <NumberInput
-            id="video_poll_interval_seconds"
-            label="轮询间隔（秒）"
-            value={draftValue(draft, String(settings.video.poll_interval_seconds), "video_poll_interval_seconds")}
-          />
-          <NumberInput
-            id="video_poll_max_attempts"
-            label="最大轮询次数"
-            value={draftValue(draft, String(settings.video.poll_max_attempts), "video_poll_max_attempts")}
-          />
-        </div>
-        <SecretInput
-          id="video_api_key"
-          label="API Key"
-          masked={settings.video.api_key_masked}
-          hasKey={settings.video.has_api_key}
-        />
-      </fieldset>
-    </ModelCard>
+    <p className="ui-panel border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+      {message}
+    </p>
   );
 }
 
@@ -607,35 +488,9 @@ function TextInput({
         id={id}
         name={id}
         type={type}
-        value={value}
+        defaultValue={value}
         placeholder={placeholder}
         required={required}
-        className={fieldClass}
-      />
-    </label>
-  );
-}
-
-/** 渲染 NumberInput 组件，集中展示数值input所需的数据、状态和操作入口。 */
-function NumberInput({
-  id,
-  label,
-  value,
-}: {
-  id: string;
-  label: string;
-  value: string;
-}) {
-  return (
-    <label className="block">
-      <span className="text-sm font-medium text-slate-700">{label}</span>
-      <input
-        id={id}
-        name={id}
-        type="number"
-        min="1"
-        value={value}
-        required
         className={fieldClass}
       />
     </label>
@@ -665,12 +520,9 @@ function SecretInput({
         name={id}
         type="password"
         autoComplete="new-password"
-        placeholder={masked ? `当前：${masked}，留空保持不变` : "粘贴 API Key"}
+        placeholder={masked ? `当前：${masked}，留空保持不变` : hasKey ? "留空保持不变" : ""}
         className={fieldClass}
       />
-      <span className={`mt-1.5 block text-xs ${hasKey ? "text-emerald-800" : "text-amber-700"}`}>
-        {hasKey ? "已检测到密钥；留空保存不会覆盖。" : "尚未配置密钥；留空保存不会写入新密钥。"}
-      </span>
     </label>
   );
 }
@@ -689,34 +541,15 @@ function RoleSelect() {
   );
 }
 
-/** 渲染 TestButton 组件，集中展示测试按钮所需的数据、状态和操作入口。 */
-function TestButton({
-  target,
-  label,
-  disabled,
-}: {
-  target: ModelTarget;
-  label: string;
-  disabled: boolean;
-}) {
-  return (
-    <form action="/settings/test" method="post">
-      <input type="hidden" name="target" value={target} />
-      <button
-        type="submit"
-        disabled={disabled}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 ui-panel border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-      >
-        <FlaskConical className="h-4 w-4" aria-hidden="true" />
-        {label}
-      </button>
-    </form>
-  );
-}
-
 /** 草稿值与后端值合并；保存失败时优先展示用户刚输入过的内容。 */
 function draftValue(draft: DraftValues, currentValue: string, name: string): string {
   return Object.hasOwn(draft, name) ? draft[name] : currentValue;
+}
+
+/** 把后端生效值安全地转换为表单显示值；空值保持空。 */
+function stringValue(value: string | number | boolean | null | undefined): string {
+  if (value === null || value === undefined || value === "") return "";
+  return String(value);
 }
 
 /** 标量，把不可信表单或 JSON 值转换为页面逻辑可安全使用的类型。 */

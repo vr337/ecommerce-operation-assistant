@@ -20,7 +20,7 @@ export async function POST(_request: Request, context: RouteContext) {
     redirect(`/products/${id}?tab=review&review=failed`);
   }
 
-  redirect(`/products/${id}?tab=review`);
+  redirect(`/products/${id}?tab=review&review=generated`);
 }
 
 

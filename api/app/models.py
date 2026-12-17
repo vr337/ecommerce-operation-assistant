@@ -621,24 +621,35 @@ class PublicLinkParseTask(TimestampMixin, Base):
 # 创意与素材生成
 class ModelProviderSetting(TimestampMixin, Base):
     __tablename__ = "model_provider_settings"
+    __table_args__ = (
+        UniqueConstraint(
+            "workspace_id",
+            "target",
+            "provider",
+            name="uq_model_provider_workspace_target_provider",
+        ),
+    )
 
-    # 模型配置按 text/image/video 分目标保存，允许后台替换供应商而不改代码或前端硬编码 key。
+    # 模型配置按 workspace/target/provider 保存，允许同一目标并存多套供应商配置。
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     target: Mapped[ModelTarget] = mapped_column(
         Enum(ModelTarget, values_callable=enum_values),
         nullable=False,
-        unique=True,
-        index=True,
     )
-    provider: Mapped[str | None] = mapped_column(String(50))
+    provider: Mapped[str] = mapped_column(String(50), nullable=False, default="openai")
     base_url: Mapped[str | None] = mapped_column(String(1024))
     api_key: Mapped[str | None] = mapped_column(Text)
     model: Mapped[str | None] = mapped_column(String(120))
     size: Mapped[str | None] = mapped_column(String(50))
     duration: Mapped[int | None]
-    workspace_id: Mapped[int | None] = mapped_column(String(120))
+    workspace_id: Mapped[int] = mapped_column(
+        ForeignKey("workspaces.id"),
+        nullable=False,
+        index=True,
+    )
     poll_interval_seconds: Mapped[int | None]
     poll_max_attempts: Mapped[int | None]
+    settings_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
 
 
 class CreativePlan(TimestampMixin, Base):

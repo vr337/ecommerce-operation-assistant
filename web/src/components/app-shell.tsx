@@ -10,8 +10,10 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+
+import { ActionProgressOverlay } from "@/components/action-progress-overlay";
 
 const navigation = [
   { href: "/", label: "工作台", icon: LayoutDashboard },
@@ -48,6 +50,8 @@ function buildBreadcrumbs(pathname: string): Crumb[] {
 /** 统一应用外壳：桌面端固定导航，移动端使用可访问的抽屉。 */
 export function AppShell({ children, userLabel }: { children: ReactNode; userLabel?: string | null }) {
   const pathname = usePathname() || "/";
+  const searchParams = useSearchParams();
+  const navigationKey = `${pathname}?${searchParams.toString()}`;
   const [open, setOpen] = useState(false);
   const [openPathname, setOpenPathname] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -68,10 +72,28 @@ export function AppShell({ children, userLabel }: { children: ReactNode; userLab
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [drawerOpen]);
 
+  useEffect(() => {
+    const key = `app-shell-scroll:${navigationKey}`;
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target;
+      const button = target instanceof Element ? target.closest("button[type='submit'], button:not([type])") : null;
+      if (!button?.closest("form")) return;
+      sessionStorage.setItem(key, String(window.scrollY));
+    };
+    const saved = Number(sessionStorage.getItem(key) ?? 0);
+    if (saved > 0) {
+      window.scrollTo({ top: saved, behavior: "instant" });
+      sessionStorage.removeItem(key);
+    }
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
+  }, [navigationKey]);
+
   const currentUser = userLabel;
 
   return (
     <div className="app-shell">
+      <ActionProgressOverlay />
       <aside className="app-sidebar">
         <Link href="/" className="app-brand" aria-label="返回工作台首页">
           <span className="app-brand-mark" aria-hidden="true">
@@ -167,7 +189,7 @@ export function AppShell({ children, userLabel }: { children: ReactNode; userLab
           </div>
         </header>
 
-        <div className="app-content">{children}</div>
+        <div className="app-content" key={navigationKey} data-navigation-key={navigationKey}>{children}</div>
       </div>
 
       {drawerOpen ? (

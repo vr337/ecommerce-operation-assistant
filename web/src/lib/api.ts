@@ -6,6 +6,7 @@ import type {
   AgentMemory,
   AgentTask,
   AuthToken,
+  EffectiveModelSettingsResponse,
   ModelSettings,
   Product,
   ProductDetail,
@@ -226,6 +227,24 @@ export async function getModelSettings(): Promise<ModelSettings | null> {
   try {
     // 模型配置接口只返回脱敏 key，页面可展示配置状态但拿不到明文供应商密钥。
     const response = await fetch(`${API_BASE_URL}/api/v1/model-settings`, {
+      headers: await authHeaders(),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    return response.json();
+  } catch {
+    return null;
+  }
+}
+
+/** 请求后端获取运行时生效配置，前端只展示内部实际使用的值。 */
+export async function getEffectiveModelSettings(): Promise<EffectiveModelSettingsResponse | null> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/v1/model-settings/effective`, {
       headers: await authHeaders(),
       cache: "no-store",
     });

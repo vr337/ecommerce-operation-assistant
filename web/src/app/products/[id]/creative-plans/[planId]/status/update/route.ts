@@ -1,4 +1,4 @@
-﻿import { redirect } from "next/navigation";
+import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { API_BASE_URL } from "@/lib/api";
@@ -34,10 +34,10 @@ export async function POST(request: Request, context: RouteContext) {
   );
 
   if (!response.ok) {
-    redirect(`/products/${id}?tab=${values.tab}&status=failed`);
+    return NextResponse.json({ ok: false }, { status: 502 });
   }
 
-  redirect(`/products/${id}?tab=${values.tab}&status=saved`);
+  return NextResponse.json({ ok: true });
 }
 
 

@@ -20,7 +20,7 @@ export async function POST(_request: Request, context: RouteContext) {
     redirect(`/products/${id}?tab=main-images&mainImagePlans=failed`);
   }
 
-  redirect(`/products/${id}?tab=main-images`);
+  redirect(`/products/${id}?tab=main-images&mainImagePlans=generated`);
 }
 
 
