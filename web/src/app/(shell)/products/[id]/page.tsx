@@ -12,6 +12,7 @@ import {
   RefreshCw,
   Video,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -59,7 +60,8 @@ const productTabs = [
   { key: "overview", label: "商品&竞品" },
   { key: "agent", label: "运营 Agent" },
   { key: "diagnosis", label: "诊断" },
-  { key: "main-images", label: "主图" },
+  { key: "images", label: "图片" },
+  { key: "main-images", label: "主图方案" },
   { key: "video", label: "视频" },
   { key: "assets", label: "素材库" },
   { key: "links", label: "链接" },
@@ -1231,6 +1233,52 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         </section>
         ) : null}
 
+        {activeTab === "images" ? (
+          <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="ui-panel border border-slate-200 bg-white p-5">
+              <div>
+                <h2 className="text-lg font-semibold">商品图片</h2>
+                <p className="mt-1 text-sm text-slate-500">集中查看商品主图、详情图和已生成图片素材。</p>
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {product.generated_assets.filter((asset) => asset.asset_type === "image").length === 0 ? (
+                  <div className="col-span-full rounded-md border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">
+                    还没有图片素材。可以先在“主图方案”生成第一批图片。
+                  </div>
+                ) : (
+                  product.generated_assets.filter((asset) => asset.asset_type === "image").map((asset) => (
+                    <a
+                      key={asset.id}
+                      href={absoluteMediaUrl(asset.url)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group overflow-hidden rounded-md border border-slate-200 bg-slate-50 transition hover:border-blue-300 hover:shadow-md"
+                    >
+                      <div className="relative aspect-square overflow-hidden bg-slate-100">
+                        <Image
+                          src={absoluteMediaUrl(asset.url)}
+                          alt={asset.title || "商品图片素材"}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                          className="object-cover transition group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute right-2 top-2 rounded bg-black/60 px-2 py-1 text-[10px] font-medium text-white opacity-0 transition group-hover:opacity-100">
+                          点击放大
+                        </span>
+                      </div>
+                      <div className="p-3">
+                        <p className="truncate text-sm font-medium">{asset.title || "图片素材"}</p>
+                        <p className="mt-1 text-xs text-slate-500">{asset.model || "已生成素材"}</p>
+                      </div>
+                    </a>
+                  ))
+                )}
+              </div>
+            </div>
+            <ProductWorkflowPanel steps={workflowSteps} />
+          </section>
+        ) : null}
+
         {activeTab === "main-images" ? (
         <section className="ui-panel border border-slate-200 bg-white p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -1381,19 +1429,17 @@ function ProductTabNav({
   activeTab: ProductTabKey;
 }) {
   return (
-    <nav className="sticky top-14 z-30 -mx-2 overflow-x-auto border-b border-slate-200 bg-white/95 px-2 py-2 backdrop-blur" aria-label="商品运营工作区">
-      <div className="flex min-w-max gap-1 rounded-[14px] border border-slate-200 bg-slate-50 p-1 shadow-sm">
+    <nav className="product-tabs" aria-label="商品运营工作区">
+      <div className="product-tabs-scroll">
         {productTabs.map((tab) => {
           const isActive = tab.key === activeTab;
           return (
             <Link
               key={tab.key}
               href={`/products/${productId}?tab=${tab.key}`}
-              className={`inline-flex h-11 items-center rounded-[10px] px-4 text-sm font-medium shadow-none transition ${
-                isActive
-                  ? "bg-blue-900 text-white"
-                  : "bg-transparent text-slate-600 hover:bg-white hover:text-blue-800"
-              }`}
+              scroll={false}
+              className={`product-tab ${isActive ? "is-active" : ""}`}
+              aria-current={isActive ? "page" : undefined}
             >
               {tab.label}
             </Link>

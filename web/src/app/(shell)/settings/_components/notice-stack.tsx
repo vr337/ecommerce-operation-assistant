@@ -6,16 +6,23 @@ import { useEffect, useRef } from "react";
 type NoticeStackProps = {
   saveStatus?: string;
   userStatus?: string;
+  testStatus?: string;
+  testTarget?: string;
+  testMessage?: string;
 };
 
 /** 渲染错误与成功提示组；失败时提供可聚焦的错误摘要，并链接到对应配置卡片。 */
 export function NoticeStack({
   saveStatus,
   userStatus,
+  testStatus,
+  testTarget,
+  testMessage,
 }: NoticeStackProps) {
   const errorRef = useRef<HTMLDivElement>(null);
-  const hasError = saveStatus === "error" || userStatus === "failed";
+  const hasError = saveStatus === "error" || userStatus === "failed" || testStatus === "error";
   const messages: string[] = [];
+  const targetLabel = testTarget === "image" ? "图片模型" : testTarget === "video" ? "视频模型" : "文本模型";
 
   // 服务端重定向后会重新渲染页面；失败时把键盘焦点移到错误摘要，便于连续按 Tab 定位问题字段。
   useEffect(() => {
@@ -27,6 +34,9 @@ export function NoticeStack({
   }
   if (userStatus === "created") {
     messages.push("用户已创建。");
+  }
+  if (testStatus === "ok") {
+    messages.push(`${targetLabel}测试通过。${testMessage ?? ""}`.trim());
   }
 
   return (
@@ -54,6 +64,13 @@ export function NoticeStack({
                   <li>
                     <a href="#user-management" className="underline decoration-rose-300 underline-offset-2">
                       用户创建失败：请检查邮箱是否重复。
+                    </a>
+                  </li>
+                ) : null}
+                {testStatus === "error" ? (
+                  <li>
+                    <a href="#model-settings-form" className="underline decoration-rose-300 underline-offset-2">
+                      {targetLabel}测试失败：{testMessage ?? "请检查模型配置后重试。"}
                     </a>
                   </li>
                 ) : null}

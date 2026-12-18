@@ -47,6 +47,9 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
   const params = (await searchParams) ?? {};
   const saveStatus = scalar(params.save);
   const userStatus = scalar(params.user);
+  const testStatus = scalar(params.status);
+  const testTarget = scalar(params.test);
+  const testMessage = scalar(params.message);
   const draft = await readDraftValues(saveStatus);
 
   if (!settings) {
@@ -93,7 +96,13 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
           </div>
         </header>
 
-        <NoticeStack saveStatus={saveStatus} userStatus={userStatus} />
+        <NoticeStack
+          saveStatus={saveStatus}
+          userStatus={userStatus}
+          testStatus={testStatus}
+          testTarget={testTarget}
+          testMessage={testMessage}
+        />
 
         <section className="flex flex-col gap-5">
           <SettingsSectionHeader

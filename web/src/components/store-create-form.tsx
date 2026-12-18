@@ -1,4 +1,7 @@
-import { Plus, Store as StoreIcon } from "lucide-react";
+import { Store as StoreIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 const platforms = [
   { label: "抖音电商", value: "douyin" },
@@ -15,33 +18,23 @@ const platforms = [
 export function StoreCreateForm() {
   return (
     <form action="/stores/create" method="post" className="space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center ui-panel bg-blue-700 text-white">
-          <StoreIcon className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-slate-950">新建店铺</h2>
-          <p className="text-sm text-slate-500">为多平台商品、SKU 和库存建立归属</p>
-        </div>
-      </div>
-
       <label className="block">
-        <span className="text-sm font-medium text-slate-700">店铺名称</span>
-        <input
+        <span className="text-sm font-medium">店铺名称</span>
+        <Input
           name="name"
           required
-          className="mt-2 h-11 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+          className="mt-2"
           placeholder="例如：抖音旗舰店"
         />
       </label>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         <label className="block">
-          <span className="text-sm font-medium text-slate-700">平台</span>
+          <span className="text-sm font-medium">平台</span>
           <select
             name="platform"
             defaultValue="douyin"
-            className="mt-2 h-11 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+            className="mt-2 flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/45"
           >
             {platforms.map((platform) => (
               <option key={platform.value} value={platform.value}>
@@ -52,22 +45,19 @@ export function StoreCreateForm() {
         </label>
 
         <label className="block">
-          <span className="text-sm font-medium text-slate-700">负责人</span>
-          <input
+          <span className="text-sm font-medium">负责人</span>
+          <Input
             name="owner_name"
-            className="mt-2 h-11 w-full ui-panel border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+            className="mt-2"
             placeholder="运营负责人"
           />
         </label>
       </div>
 
-      <button
-        type="submit"
-        className="inline-flex h-11 w-full items-center justify-center gap-2 ui-panel bg-blue-900 px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
-      >
-        <Plus className="h-4 w-4" aria-hidden="true" />
+      <Button type="submit" className="w-full">
+        <StoreIcon className="size-4" aria-hidden="true" />
         创建店铺
-      </button>
+      </Button>
     </form>
   );
 }

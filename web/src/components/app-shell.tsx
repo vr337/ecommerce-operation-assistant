@@ -52,6 +52,7 @@ export function AppShell({ children, userLabel }: { children: ReactNode; userLab
   const pathname = usePathname() || "/";
   const searchParams = useSearchParams();
   const navigationKey = `${pathname}?${searchParams.toString()}`;
+  const contentKey = pathname;
   const [open, setOpen] = useState(false);
   const [openPathname, setOpenPathname] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -189,7 +190,7 @@ export function AppShell({ children, userLabel }: { children: ReactNode; userLab
           </div>
         </header>
 
-        <div className="app-content" key={navigationKey} data-navigation-key={navigationKey}>{children}</div>
+        <div className="app-content" key={contentKey} data-navigation-key={navigationKey}>{children}</div>
       </div>
 
       {drawerOpen ? (
